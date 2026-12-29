@@ -607,13 +607,13 @@ textarea.bk{min-height:74px;height:74px;font:13px/1.4 var(--mono);overflow-wrap:
 </head>
 <body>
 <header class="top">
- <button id="menuBtn" class="iconbtn" aria-label="Open contents" aria-expanded="false">☰</button>
+ <button id="menuBtn" class="iconbtn" aria-label="Abrir contenido" aria-expanded="false">☰</button>
  <a class="ttl" href="#home" id="bookTitle"></a>
- <div class="seg lvl-wide" id="lvlWide" role="group" aria-label="Explanation level"></div>
- <button id="findBtn" class="iconbtn" aria-label="Search the book" title="Search the book" hidden></button>
- <button id="setBtn" class="iconbtn" aria-label="Settings" aria-expanded="false">⚙</button>
+ <div class="seg lvl-wide" id="lvlWide" role="group" aria-label="Nivel de explicación"></div>
+ <button id="findBtn" class="iconbtn" aria-label="Buscar en el libro" title="Buscar en el libro" hidden></button>
+ <button id="setBtn" class="iconbtn" aria-label="Ajustes" aria-expanded="false">⚙</button>
 </header>
-<div class="layout"><nav id="nav" aria-label="Contents"></nav><main id="main" tabindex="-1"></main></div>
+<div class="layout"><nav id="nav" aria-label="Contenido"></nav><main id="main" tabindex="-1"></main></div>
 <div id="scrim"></div>
 <div id="pop-root"></div>
 <div id="modal-root"></div>
@@ -687,14 +687,14 @@ const F = Object.assign({levels:true,examples:true,stepByStep:true,linking:true,
 const CREDIT_URL = 'https://github.com/atharva557/teach-me-everything#install';
 const creditLink = text => '<a href="' + CREDIT_URL + '" target="_blank" rel="noopener">' + text + '</a>';
 const LEVELS = F.levels ? (BOOK.levels || ['simple','detailed','eli5']) : ['simple'];
-const LEVEL_NAMES = {simple:'Simple', detailed:'Detailed', eli5:'ELI5'};
+const LEVEL_NAMES = {simple:'Sencillo', detailed:'Detallado', eli5:'Muy fácil'};
 const UNIT = String((BOOK.meta || {}).unitName || 'Chapter').trim() || 'Chapter', UNITS = /s$/i.test(UNIT) ? UNIT : UNIT + 's', unit = UNIT.toLowerCase();
 /* purpose (meta.purpose) sets the engine's own wording; a book without one keeps the exam wording */
 const PURPOSES = {
   exam: {glance: 'Glance sheet', lead: u => 'Everything worth a last look before the exam, ' + u + ' by ' + u + '.', hard: 'Exam level', simple: 'Clear, exam-focused explanations', trace: 'Trace table (what you would write in an exam)', traps: 'traps that cost marks', examTips: true},
-  course: {glance: 'Revision sheet', lead: u => 'The key points, formulas and traps of every ' + u + ', on one page for revision.', hard: 'Exam level', simple: 'Clear, concise explanations', trace: 'Trace table (each step written out)', traps: 'traps that cost marks', examTips: true},
-  interest: {glance: 'Quick recap', lead: u => 'The big ideas from every ' + u + ', on one page to look back on.', hard: 'Challenge', simple: 'Clear, friendly explanations', trace: 'Trace table (each step written out)', traps: 'misunderstandings that trip people up', examTips: false},
-  work: {glance: 'Cheat sheet', lead: u => 'The rules, steps and pitfalls from every ' + u + ', on one page to keep at hand.', hard: 'Advanced', simple: 'Clear, practical explanations', trace: 'Trace table (each step written out)', traps: 'pitfalls that cost time', examTips: false}};
+  course: {glance: 'Revision sheet', lead: u => 'The key points, formulas and traps of every ' + u + ', on one page for revision.', hard: 'Exam level', simple: 'Clear, concise explanations', trace: 'Tabla paso a paso', traps: 'traps that cost marks', examTips: true},
+  interest: {glance: 'Quick recap', lead: u => 'The big ideas from every ' + u + ', on one page to look back on.', hard: 'Challenge', simple: 'Clear, friendly explanations', trace: 'Tabla paso a paso', traps: 'misunderstandings that trip people up', examTips: false},
+  work: {glance: 'Hoja de repaso', lead: u => 'Las reglas, pasos y errores de cada ' + u + ', en una página para tenerla a mano.', hard: 'Avanzado', simple: 'Explicaciones claras y prácticas', trace: 'Tabla paso a paso', traps: 'errores que hacen perder tiempo', examTips: false}};
 const ROMAN = n => [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((a, [v, r]) => { while (n >= v) { a += r; n -= v; } return a; }, '');
 const PUR = Object.assign({}, PURPOSES[(BOOK.meta || {}).purpose] || PURPOSES.exam);
 /* meta.glanceName renames the one-page summary (menu, home button and its page title) */
@@ -711,7 +711,7 @@ const slug = (BOOK.meta && (BOOK.meta.id || BOOK.meta.title) || 'book').toLowerC
 function normQ(q) {
   if (q._n) return q;
   q._n = 1; q.type = q.type || (q.options ? 'mcq' : q.model ? 'short' : 'numeric');
-  if (q.type === 'truefalse') { q.options = q.options || ['True', 'False']; if (typeof q.answer === 'boolean') q.answer = q.answer ? 0 : 1; q.type = 'mcq'; q.tf = true; }
+  if (q.type === 'truefalse') { q.options = q.options || ['Verdadero', 'Falso']; if (typeof q.answer === 'boolean') q.answer = q.answer ? 0 : 1; q.type = 'mcq'; q.tf = true; }
   q.marks = q.marks || ({mcq:1, multi:2, numeric:2, short:5}[q.type] || 1);
   return q;
 }
@@ -887,14 +887,14 @@ function highlight(code, lang) {
 }
 function codeHTML(b) {
   const lines = highlight(b.code || '', b.lang); const hl = new Set(b.highlight || []);
-  return '<div class="code"><div class="cbar"><span>' + esc(b.lang || 'code') + (b.title ? ' · ' + esc(b.title) : '') + '</span><span class="noprint"><button class="btn sm ghost" data-act="wrap" title="Wrap long lines">Wrap</button><button class="btn sm ghost" data-act="copy">Copy</button></span></div><pre>' +
+  return '<div class="code"><div class="cbar"><span>' + esc(b.lang || 'code') + (b.title ? ' · ' + esc(b.title) : '') + '</span><span class="noprint"><button class="btn sm ghost" data-act="wrap" title="Ajustar líneas largas">Ajustar</button><button class="btn sm ghost" data-act="copy">Copiar</button></span></div><pre>' +
     lines.map((l, i) => '<span class="cl' + (hl.has(i + 1) ? ' hl' : '') + '">' + (l || ' ') + '</span>').join('') + '</pre><textarea hidden>' + esc(b.code || '') + '</textarea></div>';
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('.code [data-act]'); if (!b) return; const box = b.closest('.code');
   if (b.dataset.act === 'wrap') { $('pre', box).classList.toggle('wrap'); return; }
-  try { await navigator.clipboard.writeText($('textarea', box).value); b.textContent = 'Copied'; } catch (er) { b.textContent = 'Blocked'; }
-  setTimeout(() => b.textContent = 'Copy', 1400);
+  try { await navigator.clipboard.writeText($('textarea', box).value); b.textContent = 'Copiado'; } catch (er) { b.textContent = 'Bloqueado'; }
+  setTimeout(() => b.textContent = 'Copiar', 1400);
 });
 
 /* ================= mini markdown ================= */
@@ -902,8 +902,8 @@ let CUR = null;
 function anchorLabel(t, anc) {
   const find = bs => { for (const b of bs || []) { if (b.id === anc) return b; if (b.blocks) { const r = find(b.blocks); if (r) return r; } } return null; };
   const b = find(t.blocks); if (b) return b.label || b.title || b.summary || null;
-  const ei = (t.examples || []).findIndex(e => e.id === anc); if (ei >= 0) return 'Example ' + t.num + '.' + (ei + 1);
-  return anc === 'examples' ? 'solved examples' : anc === 'quiz' ? 'quiz' : null;
+  const ei = (t.examples || []).findIndex(e => e.id === anc); if (ei >= 0) return 'Ejemplo ' + t.num + '.' + (ei + 1);
+  return anc === 'examples' ? 'ejemplos resueltos' : anc === 'quiz' ? 'preguntas' : null;
 }
 function topicLink(ref, label) {
   const [id, anc] = String(ref).split('#'); const t = TMAP[id];
@@ -963,12 +963,12 @@ function pick(o, base, L) {
   if (L === 'detailed') return o.detailed != null ? o.detailed : o[base] != null ? o[base] : o.simple;
   return o.simple != null ? o.simple : o[base] != null ? o[base] : '';
 }
-const levelTag = o => (S.level === 'eli5' && o && o.eli5 != null) ? '<span class="tag eli5">ELI5</span>' : (S.level === 'detailed' && o && o.detailed != null) ? '<span class="tag deep">In depth</span>' : '';
+const levelTag = o => (S.level === 'eli5' && o && o.eli5 != null) ? '<span class="tag eli5">Muy fácil</span>' : (S.level === 'detailed' && o && o.detailed != null) ? '<span class="tag deep">A fondo</span>' : '';
 const showAt = (o, L) => !o.only || o.only.includes(L || S.level);
 
 /* ================= blocks ================= */
 let PENDING = new Map(), WID = 0, CLEANUP = [];
-const usesHTML = uses => (F.linking && uses && uses.length) ? '<div class="uses chips"><span class="small muted">Uses →</span>' + uses.map(u => topicLink(u)).join('') + '</div>' : '';
+const usesHTML = uses => (F.linking && uses && uses.length) ? '<div class="uses chips"><span class="small muted">Usa →</span>' + uses.map(u => topicLink(u)).join('') + '</div>' : '';
 function stepsHTML(steps, opts) {
   opts = opts || {}; const L = S.level;
   return '<ol class="steps">' + steps.filter(s => showAt(s)).map((st, i) => {
@@ -977,7 +977,7 @@ function stepsHTML(steps, opts) {
     x += levelTag(st) + md(t);
     if (st.tex) x += '<div class="mblock"><span class="m md" data-tex="' + esc(st.tex) + '"' + (st.say ? ' data-say="' + esc(st.say) + '"' : '') + '></span></div>';
     if (st.code) x += codeHTML(typeof st.code === 'string' ? {code: st.code, lang: st.lang} : st.code);
-    if (st.why && F.stepByStep) x += L === 'detailed' ? '<div class="why"><b>Why this step:</b> ' + mdi(st.why) + '</div>' : '<details class="noprint"><summary class="small muted" style="cursor:pointer">Why?</summary><div class="why">' + mdi(st.why) + '</div></details>';
+    if (st.why && F.stepByStep) x += L === 'detailed' ? '<div class="why"><b>Por qué este paso:</b> ' + mdi(st.why) + '</div>' : '<details class="noprint"><summary class="small muted" style="cursor:pointer">¿Por qué?</summary><div class="why">' + mdi(st.why) + '</div></details>';
     x += usesHTML(st.uses);
     return x + '</div></li>';
   }).join('') + '</ol>';
@@ -993,14 +993,14 @@ function blockHTML(b) {
     case 'code': return wrap(codeHTML(b) + (b.caption ? '<div class="wcap">' + mdi(b.caption) + '</div>' : ''));
     case 'callout': {
       if (!F.patterns && (b.kind === 'pattern' || b.kind === 'trick')) return '';
-      const icon = {tip:'Tip',pattern:'Pattern',trick:'Trick',mistake:'Common mistake',warning:'Watch out',exam:'Exam tip',eli5:'Think of it like this',note:'Note',key:'Key idea'}[b.kind] || 'Note';
+      const icon = {tip:'Consejo',pattern:'Patrón',trick:'Truco',mistake:'Error común',warning:'Cuidado',exam:'Consejo de examen',eli5:'Imagínalo así',note:'Nota',key:'Idea clave'}[b.kind] || 'Nota';
       return wrap('<div class="callout ' + esc(b.kind || 'note') + '"><div class="ct">' + icon + (b.title ? '<span class="cti">' + mdi(b.title) + '</span>' : '') + '</div>' + md(pick(b)) + '</div>');
     }
-    case 'steps': return wrap((b.title ? '<h4>' + mdi(b.title) + '</h4>' : '') + stepsHTML(b.steps || []) + (b.answer ? '<div class="answer"><b>Answer:</b> ' + mdi(b.answer) + '</div>' : ''));
+    case 'steps': return wrap((b.title ? '<h4>' + mdi(b.title) + '</h4>' : '') + stepsHTML(b.steps || []) + (b.answer ? '<div class="answer"><b>Respuesta:</b> ' + mdi(b.answer) + '</div>' : ''));
     case 'list': { const tag = b.ordered ? 'ol' : 'ul'; return wrap('<' + tag + '>' + (b.items || []).map(it => '<li>' + mdi(typeof it === 'string' ? it : pick(it)) + '</li>').join('') + '</' + tag + '>'); }
     case 'table': return wrap('<div class="tw"><table class="t">' + (b.head ? '<thead><tr>' + b.head.map(c => '<th>' + mdi(c) + '</th>').join('') + '</tr></thead>' : '') + '<tbody>' + (b.rows || []).map(r => '<tr>' + r.map(c => '<td>' + mdi(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' + (b.caption ? '<div class="wcap">' + mdi(b.caption) + '</div>' : ''));
     case 'svg': case 'figure': return wrap('<figure>' + cleanSvg(b.svg) + (b.caption ? '<figcaption>' + mdi(b.caption) + '</figcaption>' : '') + '</figure>');
-    case 'details': return wrap('<details class="more"><summary>' + mdi(b.summary || 'Go deeper') + '</summary>' + blocksHTML(b.blocks || []) + '</details>');
+    case 'details': return wrap('<details class="more"><summary>' + mdi(b.summary || 'Profundizar') + '</summary>' + blocksHTML(b.blocks || []) + '</details>');
     case 'widget': {
       if (!F.interactives) return '';
       const wid = 'w' + (++WID); PENDING.set(wid, b);
@@ -1193,38 +1193,38 @@ SB.widget('stepper', { mount(el, p, api) {
   const inputs = p.inputs || [], hasCode = !!(p.code && p.code.length);
   const box = h('div', {class: 'wbox', tabindex: '0'}); el.append(box);
   const form = h('div', {class: 'stp-in'}), fields = {};
-  if (p.presets && p.presets.length) { const sel = h('select', {'aria-label': 'Preset'}, h('option', {value: ''}, p.presetLabel || 'Choose an example…'), p.presets.map((x, i) => h('option', {value: i}, x.label))); sel.addEventListener('change', () => { const x = p.presets[sel.value]; if (!x) return; for (const k in x.values) if (fields[k]) fields[k].value = x.values[k]; run(); }); form.append(h('label', {}, p.presetLabel || 'Example', sel)); }
+  if (p.presets && p.presets.length) { const sel = h('select', {'aria-label': 'Ejemplo'}, h('option', {value: ''}, p.presetLabel || 'Elige un ejemplo…'), p.presets.map((x, i) => h('option', {value: i}, x.label))); sel.addEventListener('change', () => { const x = p.presets[sel.value]; if (!x) return; for (const k in x.values) if (fields[k]) fields[k].value = x.values[k]; run(); }); form.append(h('label', {}, p.presetLabel || 'Ejemplo', sel)); }
   inputs.forEach(x => { let f; if (x.type === 'select') f = h('select', {}, (x.options || []).map(o => h('option', {value: typeof o === 'string' ? o : o.value}, typeof o === 'string' ? o : o.label))); else f = h('input', {type: x.type === 'number' ? 'number' : 'text', autocomplete: 'off', spellcheck: 'false', inputmode: x.type === 'number' ? 'decimal' : null});
     f.value = x.value != null ? x.value : ''; fields[x.name] = f; f.addEventListener('keydown', e => { if (e.key === 'Enter') run(); }); if (x.type === 'select') f.addEventListener('change', run); form.append(h('label', {class: x.grow ? 'grow' : ''}, x.label || x.name, f)); });
-  if (inputs.length) form.append(h('button', {class: 'btn pri', type: 'button', onclick: () => run()}, 'Run'));
+  if (inputs.length) form.append(h('button', {class: 'btn pri', type: 'button', onclick: () => run()}, 'Ejecutar'));
   const err = h('p', {class: 'werr', role: 'alert'}), stage = h('div', {class: 'stage'}), msg = h('p', {class: 'stp-msg', 'aria-live': 'polite'});
   const B = (t, f, lab) => h('button', {class: 'btn sm', type: 'button', onclick: f, 'aria-label': lab || t}, t);
-  const play = h('button', {class: 'btn sm pri', type: 'button', onclick: () => toggle()}, 'Play');
-  const scrub = h('input', {type: 'range', class: 'scrub', min: 0, max: 0, value: 0, 'aria-label': 'Jump to step'});
-  const speed = h('input', {type: 'range', min: 1, max: 10, value: 5, 'aria-label': 'Speed'});
+  const play = h('button', {class: 'btn sm pri', type: 'button', onclick: () => toggle()}, 'Reproducir');
+  const scrub = h('input', {type: 'range', class: 'scrub', min: 0, max: 0, value: 0, 'aria-label': 'Ir al paso'});
+  const speed = h('input', {type: 'range', min: 1, max: 10, value: 5, 'aria-label': 'Velocidad'});
   const count = h('span', {class: 'small muted'}), stats = h('div', {class: 'chips', style: 'margin-top:6px'});
   const codeBox = h('div', {class: 'stp-code'}), vars = h('div', {class: 'chips', style: 'margin-top:8px'});
-  const traceT = h('table', {class: 'trace'}), copyB = h('button', {class: 'btn sm', type: 'button'}, 'Copy trace');
+  const traceT = h('table', {class: 'trace'}), copyB = h('button', {class: 'btn sm', type: 'button'}, 'Copiar tabla');
   const trace = h('details', {class: 'stp-trace', open: p.traceOpen !== false}, h('summary', {}, p.traceTitle || PUR.trace), h('div', {class: 'row', style: 'justify-content:flex-end;margin:6px 0'}, copyB), h('div', {class: 'tw'}, traceT));
-  box.append(form, err, h('div', {class: 'stp-grid' + (hasCode ? '' : ' nocode')}, h('div', {}, stage, msg, h('div', {class: 'ctl'}, B('⏮', () => { stop(); show(0); }, 'First step'), B('◀', () => { stop(); show(cur - 1); }, 'Previous step'), play, B('▶', () => { stop(); show(cur + 1); }, 'Next step'), B('⏭', () => { stop(); show(FR.length - 1); }, 'Last step'), scrub, h('label', {class: 'spd'}, 'Speed', speed)), h('div', {class: 'row', style: 'margin-top:6px'}, count), stats), hasCode ? h('aside', {}, h('div', {class: 'small muted', style: 'font-weight:700;margin-bottom:4px'}, p.codeTitle || 'Pseudocode'), codeBox, vars) : vars), trace);
+  box.append(form, err, h('div', {class: 'stp-grid' + (hasCode ? '' : ' nocode')}, h('div', {}, stage, msg, h('div', {class: 'ctl'}, B('⏮', () => { stop(); show(0); }, 'Primer paso'), B('◀', () => { stop(); show(cur - 1); }, 'Paso anterior'), play, B('▶', () => { stop(); show(cur + 1); }, 'Paso siguiente'), B('⏭', () => { stop(); show(FR.length - 1); }, 'Último paso'), scrub, h('label', {class: 'spd'}, 'Velocidad', speed)), h('div', {class: 'row', style: 'margin-top:6px'}, count), stats), hasCode ? h('aside', {}, h('div', {class: 'small muted', style: 'font-weight:700;margin-bottom:4px'}, p.codeTitle || 'Pseudocode'), codeBox, vars) : vars), trace);
   let FR = [], LG = [], head = p.traceHead || [], cur = 0, timer = null, first = true;
   function read() { const o = {}; inputs.forEach(x => { const v = fields[x.name].value; o[x.name] = x.type === 'number' ? parseFloat(v) : x.type === 'list' ? SB.parseList(v) : v; }); return o; }
-  function run() { stop(); err.textContent = ''; try { const R = makeRec(); R.head = head; rec(read(), R, api); if (!R.F.length) throw 'Nothing to show for this input.'; FR = R.F; LG = R.L; head = R.head || p.traceHead || []; trace.hidden = !LG.length; show(first && p.start === 'mark' ? R.markAt : p.start === 'end' ? FR.length - 1 : 0); first = false; } catch (e) { err.textContent = typeof e === 'string' ? e : 'Something went wrong: ' + (e && e.message); if (typeof e !== 'string') console.error(e); } }
+  function run() { stop(); err.textContent = ''; try { const R = makeRec(); R.head = head; rec(read(), R, api); if (!R.F.length) throw 'No hay nada que mostrar.'; FR = R.F; LG = R.L; head = R.head || p.traceHead || []; trace.hidden = !LG.length; show(first && p.start === 'mark' ? R.markAt : p.start === 'end' ? FR.length - 1 : 0); first = false; } catch (e) { err.textContent = typeof e === 'string' ? e : 'Algo falló: ' + (e && e.message); if (typeof e !== 'string') console.error(e); } }
   function show(i) { if (!FR.length) return; cur = Math.max(0, Math.min(FR.length - 1, i)); const f = FR[cur];
     try { viewFn(stage, f.s, p); } catch (e) { stage.textContent = 'View error: ' + e.message; }
     msg.innerHTML = mdi(f.msg); renderMath(msg);
     if (hasCode) codeBox.innerHTML = p.code.map((l, k) => '<div class="ln' + (k === f.line ? ' on' : '') + '">' + esc(l) + '</div>').join('');
     vars.innerHTML = Object.entries(f.vars).map(([k, v]) => '<span class="chip">' + esc(k) + ' = <b>' + esc(v) + '</b></span>').join('');
     stats.innerHTML = Object.entries(f.stats).map(([k, v]) => '<span class="chip acc">' + esc(k) + ': ' + esc(v) + '</span>').join('');
-    scrub.max = FR.length - 1; scrub.value = cur; count.textContent = 'Step ' + (cur + 1) + ' of ' + FR.length;
+    scrub.max = FR.length - 1; scrub.value = cur; count.textContent = 'Paso ' + (cur + 1) + ' de ' + FR.length;
     const rows = LG.filter(r => r.at <= cur); const cell = c => c && typeof c === 'object' && c.arr ? c.arr.map((v, k) => (c.bold || []).includes(k) ? '<b>' + esc(v) + '</b>' : esc(v == null ? '' : v)).join(' ') : c && typeof c === 'object' && c.md ? mdi(c.md) : esc(c);
     traceT.innerHTML = '<thead><tr>' + head.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>' + rows.map((r, k) => '<tr' + (k === rows.length - 1 ? ' class="last"' : '') + '>' + r.cells.map(c => '<td>' + cell(c) + '</td>').join('') + '</tr>').join('') + '</tbody>'; }
-  function stop() { clearInterval(timer); timer = null; play.textContent = 'Play'; }
+  function stop() { clearInterval(timer); timer = null; play.textContent = 'Reproducir'; }
   function tick() { if (cur >= FR.length - 1) { stop(); return; } show(cur + 1); }
-  function toggle() { if (timer) { stop(); return; } if (cur >= FR.length - 1) show(0); play.textContent = 'Pause'; timer = setInterval(tick, 1600 - 140 * speed.value); }
+  function toggle() { if (timer) { stop(); return; } if (cur >= FR.length - 1) show(0); play.textContent = 'Pausa'; timer = setInterval(tick, 1600 - 140 * speed.value); }
   scrub.addEventListener('input', () => { stop(); show(+scrub.value); });
   speed.addEventListener('input', () => { if (timer) { clearInterval(timer); timer = setInterval(tick, 1600 - 140 * speed.value); } });
-  copyB.addEventListener('click', async () => { const txt = [head.join(' | '), ...LG.filter(r => r.at <= cur).map(r => r.cells.map(c => c && c.arr ? c.arr.join(' ') : c && c.md ? c.md : String(c)).join(' | '))].join('\n'); try { await navigator.clipboard.writeText(txt); copyB.textContent = 'Copied'; } catch (e) { copyB.textContent = 'Copy blocked'; } setTimeout(() => copyB.textContent = 'Copy trace', 1400); });
+  copyB.addEventListener('click', async () => { const txt = [head.join(' | '), ...LG.filter(r => r.at <= cur).map(r => r.cells.map(c => c && c.arr ? c.arr.join(' ') : c && c.md ? c.md : String(c)).join(' | '))].join('\n'); try { await navigator.clipboard.writeText(txt); copyB.textContent = 'Copiado'; } catch (e) { copyB.textContent = 'Copia bloqueada'; } setTimeout(() => copyB.textContent = 'Copiar tabla', 1400); });
   box.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') { stop(); show(cur + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft') { stop(); show(cur - 1); e.preventDefault(); } else if (e.key === ' ') { e.preventDefault(); toggle(); } });
   api.onResize(stage, () => { if (FR[cur] && (p.view === 'tree' || p.view === 'graph')) { const w = stage.clientWidth; if (Math.abs(w - (stage._w || 0)) > 6) { stage._w = w; viewFn(stage, FR[cur].s, p); } } });
   run();
@@ -1247,13 +1247,13 @@ function answerText(q) {
   return q.model || '';
 }
 function feedbackHTML(q, ok, r) {
-  let x = '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status"><h4>' + (ok ? '✓ Correct' : '✗ Not quite') + '</h4>';
+  let x = '<div class="fb ' + (ok ? 'ok' : 'bad') + '" role="status"><h4>' + (ok ? '✓ Correcto' : '✗ No exactamente') + '</h4>';
   if (!ok) {
-    if (q.type === 'mcq' && q.wrong && q.wrong[r]) x += '<p><b>Why (' + LET[r] + ') is wrong:</b> ' + mdi(q.wrong[r]) + '</p>';
+    if (q.type === 'mcq' && q.wrong && q.wrong[r]) x += '<p><b>Por qué (' + LET[r] + ') no es correcta:</b> ' + mdi(q.wrong[r]) + '</p>';
     if (q.type === 'multi' && q.wrong) r.filter(i => !q.answer.includes(i) && q.wrong[i]).forEach(i => { x += '<p><b>(' + LET[i] + '):</b> ' + mdi(q.wrong[i]) + '</p>'; });
-    x += '<p><b>Correct answer:</b> ' + mdi(answerText(q)) + '</p>';
+    x += '<p><b>Respuesta correcta:</b> ' + mdi(answerText(q)) + '</p>';
   }
-  if (q.why) x += '<p><b>Why:</b> ' + mdi(q.why) + '</p>';
+  if (q.why) x += '<p><b>Por qué:</b> ' + mdi(q.why) + '</p>';
   if (q.solution) x += stepsHTML(q.solution);
   if (q.note) x += '<div class="note">⚠ ' + mdi(q.note) + '</div>';
   return x + '</div>';
@@ -1269,24 +1269,24 @@ function questionCard(q0, qid, opts) {
     card.innerHTML = meta + '<div class="qt">' + qText(q) + '</div>';
     const body = h('div'); card.append(body); const fb = h('div'); let r = q.type === 'multi' ? [] : null;
     const finish = ok => { if (qid) { S.qstats[qid] = {ok: ok === true, t: Date.now()}; store.set('qstats', S.qstats); } opts.onResult && opts.onResult(ok); };
-    const retry = () => h('div', {class: 'row noprint', style: 'margin-top:10px'}, h('button', {class: 'btn sm', type: 'button', onclick: render}, 'Try again'), opts.next ? h('button', {class: 'btn sm pri', type: 'button', onclick: opts.next}, opts.nextLabel || 'Next ›') : null);
+    const retry = () => h('div', {class: 'row noprint', style: 'margin-top:10px'}, h('button', {class: 'btn sm', type: 'button', onclick: render}, 'Intentar de nuevo'), opts.next ? h('button', {class: 'btn sm pri', type: 'button', onclick: opts.next}, opts.nextLabel || 'Siguiente ›') : null);
     if (q.type === 'mcq' || q.type === 'multi') {
       const ol = h('div', {class: 'opts'}); body.append(ol);
       q.options.forEach((o, i) => { const b = h('button', {class: 'opt', type: 'button', html: '<span class="lt">' + LET[i] + '</span><span class="tx">' + mdi(o) + '</span>'});
         b.addEventListener('click', () => { if (q.type === 'mcq') { const ok = gradeQ(q, i); $$('.opt', ol).forEach((x, k) => { x.disabled = true; x.classList.add(k === q.answer ? 'ok' : k === i ? 'bad' : 'dim'); }); fb.innerHTML = feedbackHTML(q, ok, i); fb.append(retry()); renderMath(fb); finish(ok); }
           else { const k = r.indexOf(i); if (k >= 0) r.splice(k, 1); else r.push(i); b.classList.toggle('sel'); } }); ol.append(b); });
-      if (q.type === 'multi') body.append(h('div', {class: 'row', style: 'margin-top:10px'}, h('span', {class: 'small muted'}, 'Select all that apply.'), h('button', {class: 'btn sm pri', type: 'button', onclick: () => { if (!r.length) return; const ok = gradeQ(q, r); $$('.opt', body).forEach((x, k) => { x.disabled = true; x.classList.remove('sel'); x.classList.add(q.answer.includes(k) ? 'ok' : r.includes(k) ? 'bad' : 'dim'); }); fb.innerHTML = feedbackHTML(q, ok, r); fb.append(retry()); renderMath(fb); finish(ok); }}, 'Check')));
+      if (q.type === 'multi') body.append(h('div', {class: 'row', style: 'margin-top:10px'}, h('span', {class: 'small muted'}, 'Marca todas las correctas.'), h('button', {class: 'btn sm pri', type: 'button', onclick: () => { if (!r.length) return; const ok = gradeQ(q, r); $$('.opt', body).forEach((x, k) => { x.disabled = true; x.classList.remove('sel'); x.classList.add(q.answer.includes(k) ? 'ok' : r.includes(k) ? 'bad' : 'dim'); }); fb.innerHTML = feedbackHTML(q, ok, r); fb.append(retry()); renderMath(fb); finish(ok); }}, 'Comprobar')));
     } else if (q.type === 'numeric') {
-      const inp = h('input', {type: 'text', inputmode: 'decimal', placeholder: 'Your answer', 'aria-label': 'Your answer'});
+      const inp = h('input', {type: 'text', inputmode: 'decimal', placeholder: 'Tu respuesta', 'aria-label': 'Tu respuesta'});
       const chk = () => { if (!inp.value.trim()) return; const ok = gradeQ(q, inp.value); inp.disabled = true; fb.innerHTML = feedbackHTML(q, ok, inp.value); fb.append(retry()); renderMath(fb); finish(ok); };
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk(); });
-      body.append(h('div', {class: 'numrow'}, inp, q.unit ? h('span', {}, q.unit) : null, h('button', {class: 'btn sm pri', type: 'button', onclick: chk}, 'Check')));
+      body.append(h('div', {class: 'numrow'}, inp, q.unit ? h('span', {}, q.unit) : null, h('button', {class: 'btn sm pri', type: 'button', onclick: chk}, 'Comprobar')));
     } else {
-      const ta = h('textarea', {placeholder: 'Write your answer here (optional), then compare with the model answer.', 'aria-label': 'Your answer'});
+      const ta = h('textarea', {placeholder: 'Escribe tu respuesta (opcional) y compárala con la respuesta modelo.', 'aria-label': 'Tu respuesta'});
       body.append(ta, h('div', {class: 'row', style: 'margin-top:8px'}, h('button', {class: 'btn sm pri', type: 'button', onclick: () => {
-        fb.innerHTML = '<div class="fb neu"><h4>Model answer</h4>' + md(q.model || '') + (q.points ? '<p><b>Marking points — tick the ones you covered:</b></p><div class="points">' + q.points.map((pt, k) => '<label><input type="checkbox" data-k="' + k + '"> <span>' + mdi(pt) + '</span></label>').join('') + '</div>' : '') + (q.solution ? stepsHTML(q.solution) : '') + (q.note ? '<div class="note">⚠ ' + mdi(q.note) + '</div>' : '') + '</div>';
-        fb.append(h('div', {class: 'row', style: 'margin-top:10px'}, h('button', {class: 'btn sm', type: 'button', onclick: () => { finish(true); render(); }}, 'I got it'), h('button', {class: 'btn sm', type: 'button', onclick: () => { finish(false); render(); }}, 'Not yet'), opts.next ? h('button', {class: 'btn sm pri', type: 'button', onclick: opts.next}, opts.nextLabel || 'Next ›') : null));
-        renderMath(fb); }}, 'Show model answer')));
+        fb.innerHTML = '<div class="fb neu"><h4>Respuesta modelo</h4>' + md(q.model || '') + (q.points ? '<p><b>Puntos clave: marca los que mencionaste:</b></p><div class="points">' + q.points.map((pt, k) => '<label><input type="checkbox" data-k="' + k + '"> <span>' + mdi(pt) + '</span></label>').join('') + '</div>' : '') + (q.solution ? stepsHTML(q.solution) : '') + (q.note ? '<div class="note">⚠ ' + mdi(q.note) + '</div>' : '') + '</div>';
+        fb.append(h('div', {class: 'row', style: 'margin-top:10px'}, h('button', {class: 'btn sm', type: 'button', onclick: () => { finish(true); render(); }}, 'La acerté'), h('button', {class: 'btn sm', type: 'button', onclick: () => { finish(false); render(); }}, 'Todavía no'), opts.next ? h('button', {class: 'btn sm pri', type: 'button', onclick: opts.next}, opts.nextLabel || 'Siguiente ›') : null));
+        renderMath(fb); }}, 'Ver respuesta modelo')));
     }
     if (q.hint) { const hb = h('button', {class: 'btn sm ghost', type: 'button'}, '💡 Hint'); hb.addEventListener('click', () => { hb.replaceWith(h('div', {class: 'hint', html: mdi(q.hint)})); renderMath(card); }); body.append(h('div', {style: 'margin-top:8px'}, hb)); }
     card.append(fb); renderMath(card);
@@ -1299,7 +1299,7 @@ function modal(title, html, buttons) {
   return new Promise(res => {
     const root = $('#modal-root'); const close = v => { root.innerHTML = ''; document.removeEventListener('keydown', onk); res(v); };
     const onk = e => { if (e.key === 'Escape') close(null); };
-    const md_ = h('div', {class: 'md', role: 'dialog', 'aria-modal': 'true', 'aria-label': title}, h('h3', {style: 'margin-top:0'}, title), html instanceof Node ? html : h('div', {html}), h('div', {class: 'row', style: 'justify-content:flex-end;margin-top:16px'}, (buttons || [{label: 'OK', value: true, pri: true}]).map(b => h('button', {class: 'btn' + (b.pri ? ' pri' : ''), type: 'button', onclick: () => close(b.value)}, b.label))));
+    const md_ = h('div', {class: 'md', role: 'dialog', 'aria-modal': 'true', 'aria-label': title}, h('h3', {style: 'margin-top:0'}, title), html instanceof Node ? html : h('div', {html}), h('div', {class: 'row', style: 'justify-content:flex-end;margin-top:16px'}, (buttons || [{label: 'Aceptar', value: true, pri: true}]).map(b => h('button', {class: 'btn' + (b.pri ? ' pri' : ''), type: 'button', onclick: () => close(b.value)}, b.label))));
     const bg = h('div', {class: 'mb', onclick: e => { if (e.target === bg) close(null); }}, md_);
     root.replaceChildren(bg); document.addEventListener('keydown', onk); const f = $('button.pri', md_) || $('button', md_); f && f.focus();
   });
@@ -1308,40 +1308,40 @@ const closePop = () => { $('#pop-root').innerHTML = ''; $('#setBtn').setAttribut
 function openSettings() {
   const root = $('#pop-root'); if (root.firstChild) { root.innerHTML = ''; $('#setBtn').setAttribute('aria-expanded', 'false'); return; }
   const seg = (items, val, set) => h('div', {class: 'seg'}, items.map(([v, l]) => h('button', {type: 'button', 'aria-pressed': String(v === val), onclick: e => { set(v); $$('button', e.target.parentNode).forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); }}, l)));
-  const pop = h('div', {class: 'pop', role: 'dialog', 'aria-label': 'Settings'},
-    h('div', {class: 'lab'}, 'Look'), h('div', {class: 'looks', role: 'group', 'aria-label': 'Look'}, LOOK_KEYS.map(k => h('button', {type: 'button', 'data-look-key': k, 'aria-pressed': String(k === curLook()), onclick: e => { S.look = k; store.set('look', k); applyTheme(); $$('button', e.currentTarget.parentNode).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lookKey === k))); }}, h('i', {'aria-hidden': 'true', style: 'background:' + LOOKS[k].sw[0] + ';color:' + LOOKS[k].sw[1] + ';border-bottom-color:' + LOOKS[k].sw[2]}, 'Aa'), LOOKS[k].label))),
-    h('div', {class: 'lab'}, 'Theme'), seg([['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], S.theme, v => { S.theme = v; store.set('theme', v); applyTheme(); }),
-    h('p', {class: 'small muted', style: 'margin:4px 0 0'}, 'Library is always dark.' + (HAS_FONTS.size > 1 && LOOK_KEYS.some(k => !HAS_FONTS.has(k)) ? ' This book carries the fonts for ' + LOOK_KEYS.filter(k => HAS_FONTS.has(k)).map(k => LOOKS[k].label).join(' and ') + '; other looks use your device’s own fonts.' : '')),
-    F.wordsToggle ? h('div', {class: 'lab'}, 'Show formulas in words') : null, F.wordsToggle ? seg([[false, 'Off'], [true, 'On']], S.words, v => { S.words = v; store.set('words', v); rerender(); }) : null,
-    h('div', {class: 'lab'}, 'Text size'), seg([[14, 'A−'], [16, 'A'], [18, 'A+'], [20, 'A++']], S.fs, v => { S.fs = v; store.set('fs', v); applyTheme(); }),
-    h('div', {class: 'lab'}, 'Font'), (x => (x.classList.add('wrap'), x))(seg(Object.entries(FONTS).map(([k, f]) => [k, f.label]), S.font, v => { S.font = v; store.set('font', v); applyTheme(); })),
-    h('p', {class: 'small muted', style: 'margin:4px 0 0'}, 'Style uses the look’s own fonts. Atkinson Hyperlegible is designed for low vision, Lexend to make reading easier, Verdana has wide, clear letters.'),
-    h('div', {class: 'lab'}, 'Letter and line spacing'), seg([[false, 'Normal'], [true, 'Wider']], S.spaced, v => { S.spaced = v; store.set('spaced', v); applyTheme(); }),
-    F.listen && SYN ? h('div', {class: 'lab'}, 'Reading aloud') : null, F.listen && SYN ? (vs => vs.length ? h('select', {'aria-label': 'Voice', onchange: e => { S.voice = e.target.value; store.set('voice', S.voice); hush(); }}, vs.map(x => h('option', {value: x.voiceURI, selected: x.voiceURI === (S.voice || vs[0].voiceURI)}, x.name))) : h('p', {class: 'small muted', style: 'margin:0'}, 'This browser has no voice on this device for the book’s language, so Listen is hidden.'))(voices()) : null,
-    F.shortcuts ? h('div', {class: 'lab'}, 'Keyboard shortcuts') : null, F.shortcuts ? h('div', {class: 'row'}, seg([[true, 'On'], [false, 'Off']], S.keys, v => { S.keys = v; store.set('keys', v); }), h('button', {class: 'btn sm', type: 'button', onclick: showKeys}, 'See the list')) : null,
-    h('div', {class: 'lab'}, 'Your progress'), F.backup ? h('button', {class: 'btn sm', type: 'button', style: 'margin:0 8px 6px 0', onclick: openBackup}, 'Back up or restore') : null, h('button', {class: 'btn sm', type: 'button', onclick: async () => { root.innerHTML = ''; const ok = await modal('Reset progress?', '<p>This clears finished topics, quiz results, flashcard schedules and test history for this book on this device.</p>', [{label: 'Cancel', value: false}, {label: 'Reset', value: true, pri: true}]); if (ok) { ['done', 'qstats', 'cards', 'tests', 'testRun', 'last'].forEach(k => store.del(k)); S.done = new Set(); S.qstats = {}; S.cards = {}; S.last = null; rerender(); } }}, 'Reset progress'),
-    h('p', {class: 'small muted', style: 'margin:12px 0 0'}, 'Tip: tap any formula to see it in words. Progress is saved in this browser.'));
+  const pop = h('div', {class: 'pop', role: 'dialog', 'aria-label': 'Ajustes'},
+    h('div', {class: 'lab'}, 'Estilo'), h('div', {class: 'looks', role: 'group', 'aria-label': 'Estilo'}, LOOK_KEYS.map(k => h('button', {type: 'button', 'data-look-key': k, 'aria-pressed': String(k === curLook()), onclick: e => { S.look = k; store.set('look', k); applyTheme(); $$('button', e.currentTarget.parentNode).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lookKey === k))); }}, h('i', {'aria-hidden': 'true', style: 'background:' + LOOKS[k].sw[0] + ';color:' + LOOKS[k].sw[1] + ';border-bottom-color:' + LOOKS[k].sw[2]}, 'Aa'), LOOKS[k].label))),
+    h('div', {class: 'lab'}, 'Tema'), seg([['auto', 'Auto'], ['light', 'Claro'], ['dark', 'Oscuro']], S.theme, v => { S.theme = v; store.set('theme', v); applyTheme(); }),
+    h('p', {class: 'small muted', style: 'margin:4px 0 0'}, 'El estilo Library siempre es oscuro.' + (HAS_FONTS.size > 1 && LOOK_KEYS.some(k => !HAS_FONTS.has(k)) ? ' This book carries the fonts for ' + LOOK_KEYS.filter(k => HAS_FONTS.has(k)).map(k => LOOKS[k].label).join(' and ') + '; other looks use your device’s own fonts.' : '')),
+    F.wordsToggle ? h('div', {class: 'lab'}, 'Fórmulas en palabras') : null, F.wordsToggle ? seg([[false, 'No'], [true, 'Sí']], S.words, v => { S.words = v; store.set('words', v); rerender(); }) : null,
+    h('div', {class: 'lab'}, 'Tamaño de letra'), seg([[14, 'A−'], [16, 'A'], [18, 'A+'], [20, 'A++']], S.fs, v => { S.fs = v; store.set('fs', v); applyTheme(); }),
+    h('div', {class: 'lab'}, 'Tipo de letra'), (x => (x.classList.add('wrap'), x))(seg(Object.entries(FONTS).map(([k, f]) => [k, f.label]), S.font, v => { S.font = v; store.set('font', v); applyTheme(); })),
+    h('p', {class: 'small muted', style: 'margin:4px 0 0'}, 'Style usa la letra del estilo. Atkinson ayuda con baja visión, Lexend facilita la lectura y Verdana tiene letras anchas.'),
+    h('div', {class: 'lab'}, 'Espaciado'), seg([[false, 'Normal'], [true, 'Amplio']], S.spaced, v => { S.spaced = v; store.set('spaced', v); applyTheme(); }),
+    F.listen && SYN ? h('div', {class: 'lab'}, 'Lectura en voz alta') : null, F.listen && SYN ? (vs => vs.length ? h('select', {'aria-label': 'Voz', onchange: e => { S.voice = e.target.value; store.set('voice', S.voice); hush(); }}, vs.map(x => h('option', {value: x.voiceURI, selected: x.voiceURI === (S.voice || vs[0].voiceURI)}, x.name))) : h('p', {class: 'small muted', style: 'margin:0'}, 'Este dispositivo no tiene voz en español, así que se oculta Escuchar.'))(voices()) : null,
+    F.shortcuts ? h('div', {class: 'lab'}, 'Atajos de teclado') : null, F.shortcuts ? h('div', {class: 'row'}, seg([[true, 'Sí'], [false, 'No']], S.keys, v => { S.keys = v; store.set('keys', v); }), h('button', {class: 'btn sm', type: 'button', onclick: showKeys}, 'Ver la lista')) : null,
+    h('div', {class: 'lab'}, 'Tu avance'), F.backup ? h('button', {class: 'btn sm', type: 'button', style: 'margin:0 8px 6px 0', onclick: openBackup}, 'Respaldar o recuperar') : null, h('button', {class: 'btn sm', type: 'button', onclick: async () => { root.innerHTML = ''; const ok = await modal('¿Borrar tu avance?', '<p>Esto borra capítulos terminados, respuestas y tarjetas de este libro en este dispositivo.</p>', [{label: 'Cancelar', value: false}, {label: 'Borrar', value: true, pri: true}]); if (ok) { ['done', 'qstats', 'cards', 'tests', 'testRun', 'last'].forEach(k => store.del(k)); S.done = new Set(); S.qstats = {}; S.cards = {}; S.last = null; rerender(); } }}, 'Borrar avance'),
+    h('p', {class: 'small muted', style: 'margin:12px 0 0'}, 'Tu avance se guarda en este navegador.'));
   root.replaceChildren(pop); $('#setBtn').setAttribute('aria-expanded', 'true');
 }
 document.addEventListener('click', e => { const root = $('#pop-root'); if (root.firstChild && !root.contains(e.target) && e.target.id !== 'setBtn') { root.innerHTML = ''; $('#setBtn').setAttribute('aria-expanded', 'false'); } });
 
 /* ================= shell ================= */
-function levelSeg() { if (LEVELS.length < 2) return null; return h('div', {class: 'seg', role: 'group', 'aria-label': 'Explanation level'}, LEVELS.map(l => h('button', {type: 'button', 'aria-pressed': String(l === S.level), title: {simple: PUR.simple, detailed: 'Every step explained, more depth', eli5: 'Explain like I am 5: analogies, no jargon'}[l], onclick: () => { S.level = l; store.set('level', l); syncLevel(); rerender(true); }}, LEVEL_NAMES[l] || l))); }
+function levelSeg() { if (LEVELS.length < 2) return null; return h('div', {class: 'seg', role: 'group', 'aria-label': 'Nivel de explicación'}, LEVELS.map(l => h('button', {type: 'button', 'aria-pressed': String(l === S.level), title: {simple: PUR.simple, detailed: 'Cada paso explicado, con más detalle', eli5: 'Con comparaciones y sin palabras raras'}[l], onclick: () => { S.level = l; store.set('level', l); syncLevel(); rerender(true); }}, LEVEL_NAMES[l] || l))); }
 function syncLevel() { const w = $('#lvlWide'); w.replaceChildren(...(levelSeg() ? levelSeg().childNodes : [])); $$('.lvl-narrow-host').forEach(x => x.replaceChildren(levelSeg() || '')); }
 function navHTML(active) {
   const a = (href, inner, cur) => '<a href="' + href + '"' + (cur ? ' aria-current="page"' : '') + '>' + inner + '</a>';
   const dueN = dueCards().length;
-  let x = a('#home', '<span class="n">⌂</span><span>Home</span>', active === 'home');
-  x += '<div class="grp">Contents</div>' + (TOPICS.length > 8 ? '<input type="search" id="navFilter" placeholder="Filter ' + esc(UNITS.toLowerCase()) + '…" aria-label="Filter ' + esc(UNITS.toLowerCase()) + '">' : '');
+  let x = a('#home', '<span class="n">⌂</span><span>Inicio</span>', active === 'home');
+  x += '<div class="grp">Contenido</div>' + (TOPICS.length > 8 ? '<input type="search" id="navFilter" placeholder="Filter ' + esc(UNITS.toLowerCase()) + '…" aria-label="Filter ' + esc(UNITS.toLowerCase()) + '">' : '');
   x += TOPICS.map(t => a('#t-' + t.id, '<span class="n">' + t.num + '</span><span>' + esc(t.title) + '</span>' + (S.done.has(t.id) ? '<span class="ck" aria-label="done">✓</span>' : ''), active === 't:' + t.id)).join('');
-  x += '<div class="grp">Practice &amp; revise</div>';
-  if (F.flashcards && CARDS.length) x += a('#cards', '<span class="n">🗂</span><span>Flashcards' + (dueN ? ' <span class="chip acc">' + dueN + ' due</span>' : '') + '</span>', active === 'cards');
-  if (F.quizzes && QUIZ.length) x += a('#practice', '<span class="n">✎</span><span>Practice quiz</span>', active === 'practice');
+  x += '<div class="grp">Practicar y repasar</div>';
+  if (F.flashcards && CARDS.length) x += a('#cards', '<span class="n">🗂</span><span>Tarjetas' + (dueN ? ' <span class="chip acc">' + dueN + ' pendientes</span>' : '') + '</span>', active === 'cards');
+  if (F.quizzes && QUIZ.length) x += a('#practice', '<span class="n">✎</span><span>Preguntas de práctica</span>', active === 'practice');
   if (F.test && QUIZ.length) x += a('#test', '<span class="n">⏱</span><span>Test mode</span>', active === 'test');
   if (F.glance) x += a('#glance', '<span class="n">👁</span><span>' + PUR.glance + '</span>', active === 'glance');
-  if (F.patterns) x += a('#patterns', '<span class="n">🔁</span><span>Patterns &amp; tricks</span>', active === 'patterns');
-  if (F.citations && SOURCES.length) x += a('#sources', '<span class="n">📚</span><span>Sources</span>', active === 'sources');
-  if (F.credit) x += '<p class="credit">Made with ' + creditLink('teach-me-everything') + '. Make your own book from any topic or your own slides.</p>';
+  if (F.patterns) x += a('#patterns', '<span class="n">🔁</span><span>Patrones y trucos</span>', active === 'patterns');
+  if (F.citations && SOURCES.length) x += a('#sources', '<span class="n">📚</span><span>Fuentes</span>', active === 'sources');
+  if (F.credit) x += '<p class="credit">Made with ' + creditLink('teach-me-everything') + '. Crea tu propio libro sobre cualquier tema.</p>';
   return x;
 }
 function setNav(active) {
@@ -1385,20 +1385,20 @@ function render(same) {
 addEventListener('hashchange', () => render(false));
 
 /* ================= views ================= */
-const titleHTML = () => { const m = BOOK.meta || {}; return '<header class="titlepage"><div class="tp-sub">' + esc(m.subject || 'Study book') + (m.audience ? ' · ' + esc(m.audience) : '') + '</div><h1><span>' + esc(m.title || 'Study book') + '</span></h1>' + (m.subtitle ? '<p class="lead">' + mdi(m.subtitle) + '</p>' : '') + '<span class="orn" aria-hidden="true">◆ ◆ ◆</span></header>'; };
+const titleHTML = () => { const m = BOOK.meta || {}; return '<header class="titlepage"><div class="tp-sub">' + esc(m.subject || 'Libro de estudio') + (m.audience ? ' · ' + esc(m.audience) : '') + '</div><h1><span>' + esc(m.title || 'Study book') + '</span></h1>' + (m.subtitle ? '<p class="lead">' + mdi(m.subtitle) + '</p>' : '') + '<span class="orn" aria-hidden="true">◆ ◆ ◆</span></header>'; };
 function viewHome() {
   const m = BOOK.meta || {}; const v = h('div'); const pct = TOPICS.length ? Math.round(S.done.size / TOPICS.length * 100) : 0;
   const qAns = QUIZ.filter(x => S.qstats[x.qid]), qOk = qAns.filter(x => S.qstats[x.qid].ok);
   let x = titleHTML();
   x += '<div class="lvl-narrow lvl-narrow-host" style="margin:6px 0 10px"></div>';
-  x += '<div class="card"><div class="spread"><b>Your progress</b><span class="small muted">' + S.done.size + ' of ' + TOPICS.length + ' ' + esc(UNITS.toLowerCase()) + ' done' + (qAns.length ? ' · quiz ' + qOk.length + '/' + qAns.length + ' correct' : '') + '</span></div><div class="prog" style="margin-top:8px"><i style="width:' + pct + '%"></i></div><div class="row" style="margin-top:12px">' +
-    (TOPICS.length ? '<a class="btn pri" href="#t-' + esc(S.last && TMAP[S.last] ? S.last : TOPICS[0].id) + '">' + (S.last && TMAP[S.last] ? 'Continue: ' + esc(TMAP[S.last].title) : 'Start learning') + '</a>' : '') +
-    (F.flashcards && CARDS.length ? '<a class="btn" href="#cards">Flashcards (' + dueCards().length + ' due)</a>' : '') + (F.test && QUIZ.length ? '<a class="btn" href="#test">Take a test</a>' : '') + (F.glance ? '<a class="btn" href="#glance">' + PUR.glance + '</a>' : '') + '</div>' + (F.backup && (S.done.size || qAns.length || Object.keys(S.cards).length) ? '<p class="small muted" style="margin:12px 0 0">Saved only in this browser. <button class="linkbtn" type="button" data-backup>Back up or restore</button></p>' : '') + '</div>';
+  x += '<div class="card"><div class="spread"><b>Tu avance</b><span class="small muted">' + S.done.size + ' de ' + TOPICS.length + ' ' + esc(UNITS.toLowerCase()) + ' terminados' + (qAns.length ? ' · preguntas ' + qOk.length + '/' + qAns.length + ' correctas' : '') + '</span></div><div class="prog" style="margin-top:8px"><i style="width:' + pct + '%"></i></div><div class="row" style="margin-top:12px">' +
+    (TOPICS.length ? '<a class="btn pri" href="#t-' + esc(S.last && TMAP[S.last] ? S.last : TOPICS[0].id) + '">' + (S.last && TMAP[S.last] ? 'Continuar: ' + esc(TMAP[S.last].title) : 'Empezar') + '</a>' : '') +
+    (F.flashcards && CARDS.length ? '<a class="btn" href="#cards">Tarjetas (' + dueCards().length + ' pendientes)</a>' : '') + (F.test && QUIZ.length ? '<a class="btn" href="#test">Hacer un examen</a>' : '') + (F.glance ? '<a class="btn" href="#glance">' + PUR.glance + '</a>' : '') + '</div>' + (F.backup && (S.done.size || qAns.length || Object.keys(S.cards).length) ? '<p class="small muted" style="margin:12px 0 0">Guardado solo en este navegador. <button class="linkbtn" type="button" data-backup>Respaldar o recuperar</button></p>' : '') + '</div>';
   if (m.intro) x += '<div class="blk">' + md(pick(m.intro, 'text')) + '</div>';
-  if (m.howTo !== false) x += '<details class="more blk"><summary>How to use this book</summary><ul><li><b>Pick a level</b> at the top: Simple, Detailed (every step explained) or ELI5 (analogies, no jargon).</li><li>Each ' + unit + ' has explanations, ' + (F.examples ? 'solved examples (try them first!), ' : '') + (F.quizzes ? 'a practice quiz, ' : '') + 'and key points.</li>' + (F.linking ? '<li>Blue chips like “Uses → ' + UNIT + ' 1” link to earlier ideas a step depends on.</li>' : '') + '<li>Tap any formula to see it written in words.</li>' + (F.search ? '<li>Search the whole book with the magnifier at the top.</li>' : '') + (F.shortcuts ? '<li>On a computer, press <kbd>?</kbd> for keyboard shortcuts.</li>' : '') + (F.flashcards ? '<li>Flashcards repeat the cards you find hard more often.</li>' : '') + (F.test ? '<li>Test mode is timed and gives a topic-by-topic report.</li>' : '') + '</ul></details>';
-  x += '<h2>Contents</h2><ol class="toc">' + TOPICS.map(t => { const qs = QUIZ.filter(q => q.topic === t.id), a2 = qs.filter(q => S.qstats[q.qid]), ok = a2.filter(q => S.qstats[q.qid].ok); return '<li><a href="#t-' + t.id + '"><span class="tn">' + t.num + '</span><span><span class="trow"><b>' + esc(t.title) + '</b><i class="dots"></i><span class="tm">' + (S.done.has(t.id) ? '<span class="done">✓ done</span>' : (t.minutes ? t.minutes + ' min' : '')) + '</span></span>' + (t.summary ? '<small>' + mdi(t.summary) + '</small>' : '') + (a2.length ? '<small>Quiz: ' + ok.length + '/' + qs.length + ' correct</small>' : '') + '</span></a></li>'; }).join('') + '</ol>';
-  if (F.map && TOPICS.length > 2 && TOPICS.some(t => t.uses.length)) x += '<h2>How the ' + esc(UNITS.toLowerCase()) + ' connect</h2><p class="small muted">An arrow means the later ' + unit + ' uses the earlier one. Tap one to open it.</p><div class="map">' + topicMap() + '</div>';
-  if (F.credit) x += '<div class="card credit-card"><b>Want a book like this on your own topic?</b><p class="small muted" style="margin:4px 0 10px">This book was made with teach-me-everything, a free Claude skill. Give it any topic, or your own notes and slides, and it writes a book like this one.</p>' + creditLink('Make your own book →').replace('<a ', '<a class="btn" ') + '</div>';
+  if (m.howTo !== false) x += '<details class="more blk"><summary>Cómo usar este libro</summary><ul><li><b>Elige un nivel</b> arriba: Sencillo, Detallado (cada paso explicado) o Muy fácil (con comparaciones).</li><li>Cada ' + unit + ' tiene explicaciones, ' + (F.examples ? 'ejemplos resueltos (inténtalos primero), ' : '') + (F.quizzes ? 'preguntas de práctica, ' : '') + 'y puntos clave.</li>' + (F.linking ? '<li>Las etiquetas como “Usa → ' + UNIT + ' 1” llevan a ideas anteriores.</li>' : '') + '<li>Toca una fórmula para leerla en palabras.</li>' + (F.search ? '<li>Busca en todo el libro con la lupa de arriba.</li>' : '') + (F.shortcuts ? '<li>En computadora, pulsa <kbd>?</kbd> para ver atajos de teclado.</li>' : '') + (F.flashcards ? '<li>Las tarjetas difíciles se repiten más.</li>' : '') + (F.test ? '<li>Test mode is timed and gives a topic-by-topic report.</li>' : '') + '</ul></details>';
+  x += '<h2>Contenido</h2><ol class="toc">' + TOPICS.map(t => { const qs = QUIZ.filter(q => q.topic === t.id), a2 = qs.filter(q => S.qstats[q.qid]), ok = a2.filter(q => S.qstats[q.qid].ok); return '<li><a href="#t-' + t.id + '"><span class="tn">' + t.num + '</span><span><span class="trow"><b>' + esc(t.title) + '</b><i class="dots"></i><span class="tm">' + (S.done.has(t.id) ? '<span class="done">✓ terminado</span>' : (t.minutes ? t.minutes + ' min' : '')) + '</span></span>' + (t.summary ? '<small>' + mdi(t.summary) + '</small>' : '') + (a2.length ? '<small>Preguntas: ' + ok.length + '/' + qs.length + ' correctas</small>' : '') + '</span></a></li>'; }).join('') + '</ol>';
+  if (F.map && TOPICS.length > 2 && TOPICS.some(t => t.uses.length)) x += '<h2>Cómo se conectan los ' + esc(UNITS.toLowerCase()) + '</h2><p class="small muted">Una flecha indica que un ' + unit + ' usa el anterior. Toca uno para abrirlo.</p><div class="map">' + topicMap() + '</div>';
+  if (F.credit) x += '<div class="card credit-card"><b>¿Quieres un libro así sobre otro tema?</b><p class="small muted" style="margin:4px 0 10px">Este libro se hizo con teach-me-everything, una herramienta gratuita de Claude. Dale un tema o tus apuntes y escribe un libro como este.</p>' + creditLink('Crea tu libro →').replace('<a ', '<a class="btn" ') + '</div>';
   v.innerHTML = x; const host = $('.lvl-narrow-host', v); if (host && levelSeg()) host.append(levelSeg()); const bk = $('[data-backup]', v); if (bk) bk.addEventListener('click', openBackup); return v;
 }
 function topicMap() {
@@ -1414,33 +1414,33 @@ function topicMap() {
   return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Topic map"><defs><marker id="mah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--faint)"/></marker></defs>' + e + n + '</svg>';
 }
 function exampleHTML(ex, i, t) {
-  const dl = {basic: 'Basic', standard: 'Standard', exam: PUR.hard}[ex.difficulty] || ex.difficulty || '';
-  return '<div class="card ex"' + (ex.id || ex._a ? ' id="a-' + esc(ex.id || ex._a) + '"' : '') + '><div class="exh"><span class="exn">Example ' + t.num + '.' + (i + 1) + '</span>' + (ex.title ? '<span class="ext">' + mdi(ex.title) + '</span>' : '') + (dl ? '<span class="diff ' + esc(ex.difficulty) + '">' + esc(dl) + '</span>' : '') + (ex.source ? cite(ex.source) : '') + '</div>' +
-    md(pick(ex, 'problem')) + blocksHTML(ex.blocks) + usesHTML(ex.uses) + '<div class="tryfirst noprint">✍️ Try it yourself first, then check the solution.</div><details class="sol"><summary class="btn sm pri" style="list-style:none;width:max-content"><span class="s1">Show solution</span><span class="s2">Hide solution</span></summary><div style="margin-top:10px">' + stepsHTML(ex.steps || []) + (ex.answer ? '<div class="answer"><b>Answer:</b> ' + mdi(ex.answer) + '</div>' : '') + (ex.check ? '<div class="why"><b>Check:</b> ' + mdi(ex.check) + '</div>' : '') + '</div></details></div>';
+  const dl = {basic: 'Básico', standard: 'Intermedio', exam: PUR.hard}[ex.difficulty] || ex.difficulty || '';
+  return '<div class="card ex"' + (ex.id || ex._a ? ' id="a-' + esc(ex.id || ex._a) + '"' : '') + '><div class="exh"><span class="exn">Ejemplo ' + t.num + '.' + (i + 1) + '</span>' + (ex.title ? '<span class="ext">' + mdi(ex.title) + '</span>' : '') + (dl ? '<span class="diff ' + esc(ex.difficulty) + '">' + esc(dl) + '</span>' : '') + (ex.source ? cite(ex.source) : '') + '</div>' +
+    md(pick(ex, 'problem')) + blocksHTML(ex.blocks) + usesHTML(ex.uses) + '<div class="tryfirst noprint">✍️ Intenta resolverlo y luego mira la solución.</div><details class="sol"><summary class="btn sm pri" style="list-style:none;width:max-content"><span class="s1">Ver solución</span><span class="s2">Ocultar solución</span></summary><div style="margin-top:10px">' + stepsHTML(ex.steps || []) + (ex.answer ? '<div class="answer"><b>Respuesta:</b> ' + mdi(ex.answer) + '</div>' : '') + (ex.check ? '<div class="why"><b>Comprobación:</b> ' + mdi(ex.check) + '</div>' : '') + '</div></details></div>';
 }
-const openerHTML = t => '<header class="opener"><div class="chap-no"><span>' + esc(UNIT) + '</span><b class="ar">' + t.num + '</b><b class="ro">' + ROMAN(t.num) + '</b></div><h1><span>' + esc(t.title) + '</span></h1>' + (t.summary ? '<p class="lead">' + mdi(t.summary) + '</p>' : '') + '<div class="crumb">' + t.num + ' of ' + TOPICS.length + (t.minutes ? ' · about ' + t.minutes + ' min' : '') + '</div></header>';
+const openerHTML = t => '<header class="opener"><div class="chap-no"><span>' + esc(UNIT) + '</span><b class="ar">' + t.num + '</b><b class="ro">' + ROMAN(t.num) + '</b></div><h1><span>' + esc(t.title) + '</span></h1>' + (t.summary ? '<p class="lead">' + mdi(t.summary) + '</p>' : '') + '<div class="crumb">' + t.num + ' de ' + TOPICS.length + (t.minutes ? ' · unos ' + t.minutes + ' min' : '') + '</div></header>';
 /* everything in a chapter between its title and its exercises */
 function topicHTML(t) {
   let x = '';
   const prereq = t.uses.filter(u => TMAP[u.split('#')[0]]);
-  if (F.linking && prereq.length) x += '<div class="chips" style="margin:8px 0"><span class="small muted">Builds on →</span>' + prereq.map(u => topicLink(u)).join('') + '</div>';
-  if (t.goals && t.goals.length) x += '<div class="objectives"><div class="box-h">Learning objectives</div><p class="small muted">By the end of this ' + unit + ' you can:</p><ul>' + t.goals.map(g => '<li>' + mdi(g) + '</li>').join('') + '</ul></div>';
+  if (F.linking && prereq.length) x += '<div class="chips" style="margin:8px 0"><span class="small muted">Se basa en →</span>' + prereq.map(u => topicLink(u)).join('') + '</div>';
+  if (t.goals && t.goals.length) x += '<div class="objectives"><div class="box-h">Objetivos</div><p class="small muted">Al terminar este ' + unit + ' podrás:</p><ul>' + t.goals.map(g => '<li>' + mdi(g) + '</li>').join('') + '</ul></div>';
   x += '<div class="chap-body" style="--cn:&quot;' + t.num + '&quot;;--cr:&quot;' + ROMAN(t.num) + '&quot;">' + blocksHTML(t.blocks) + '</div>';
-  if (F.examples && t.examples && t.examples.length) x += '<h2 id="a-examples">Worked examples</h2>' + t.examples.map((ex, i) => exampleHTML(ex, i, t)).join('');
-  if (t.keyPoints && t.keyPoints.length) x += '<div class="summary-box" id="a-summary"><div class="box-h">' + esc(UNIT) + ' summary</div><ul>' + t.keyPoints.map(k => '<li>' + mdi(k) + '</li>').join('') + '</ul>' + (t.formulas && t.formulas.length ? '<div class="small muted" style="font-weight:700;margin-top:10px">Formulas</div>' + t.formulas.map(f => '<div class="mblock"><span class="m md" data-tex="' + esc(f.tex) + '"' + (f.say ? ' data-say="' + esc(f.say) + '"' : '') + '></span>' + (f.label ? '<span class="lbl">' + mdi(f.label) + '</span>' : '') + '</div>').join('') : '') + '</div>';
+  if (F.examples && t.examples && t.examples.length) x += '<h2 id="a-examples">Ejemplos resueltos</h2>' + t.examples.map((ex, i) => exampleHTML(ex, i, t)).join('');
+  if (t.keyPoints && t.keyPoints.length) x += '<div class="summary-box" id="a-summary"><div class="box-h">' + 'Resumen</div><ul>' + t.keyPoints.map(k => '<li>' + mdi(k) + '</li>').join('') + '</ul>' + (t.formulas && t.formulas.length ? '<div class="small muted" style="font-weight:700;margin-top:10px">Fórmulas</div>' + t.formulas.map(f => '<div class="mblock"><span class="m md" data-tex="' + esc(f.tex) + '"' + (f.say ? ' data-say="' + esc(f.say) + '"' : '') + '></span>' + (f.label ? '<span class="lbl">' + mdi(f.label) + '</span>' : '') + '</div>').join('') : '') + '</div>';
   return x;
 }
 function viewTopic(t) {
   const v = h('div'); const prev = TOPICS[t.num - 2], next = TOPICS[t.num];
   v.innerHTML = openerHTML(t) + '<div class="optools"><div class="lvl-narrow lvl-narrow-host"></div></div>' + topicHTML(t); const host = $('.lvl-narrow-host', v); if (host && levelSeg()) host.append(levelSeg()); const lb = listenBtn(); if (lb) $('.optools', v).append(lb);
   const qs = QUIZ.filter(q => q.topic === t.id && !q.bank);
-  if (F.quizzes && qs.length) { v.append(h('h2', {id: 'a-quiz'}, 'Exercises: check yourself')); qs.forEach((qq, i) => v.append(questionCard(qq.q, qq.qid, {label: 'Q' + (i + 1)}))); }
+  if (F.quizzes && qs.length) { v.append(h('h2', {id: 'a-quiz'}, 'Ejercicios: ponte a prueba')); qs.forEach((qq, i) => v.append(questionCard(qq.q, qq.qid, {label: 'Q' + (i + 1)}))); }
   const tail = h('div');
   let y = '';
-  if (F.flashcards && (t.flashcards || []).length) y += '<a class="btn" href="#cards--' + t.id + '">Review this ' + unit + '’s ' + t.flashcards.length + ' flashcards</a> ';
-  if (F.linking && t.usedBy.length) y += '<div class="chips" style="margin-top:14px"><span class="small muted">Used later in →</span>' + t.usedBy.map(u => topicLink(u)).join('') + '</div>';
-  tail.innerHTML = '<div class="row" style="margin-top:22px">' + '<button class="btn' + (S.done.has(t.id) ? '' : ' pri') + '" id="doneBtn" type="button">' + (S.done.has(t.id) ? '✓ Marked as done' : 'Mark ' + unit + ' as done') + '</button>' + y + '</div>' +
-    '<nav class="pnav" aria-label="Topic navigation">' + (prev ? '<a href="#t-' + prev.id + '"><small>← Previous ' + unit + '</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#t-' + next.id + '"><small>Next ' + unit + ' →</small>' + esc(next.title) + '</a>' : '') + '</nav>';
+  if (F.flashcards && (t.flashcards || []).length) y += '<a class="btn" href="#cards--' + t.id + '">Repasar las ' + t.flashcards.length + ' tarjetas de este ' + unit + '</a> ';
+  if (F.linking && t.usedBy.length) y += '<div class="chips" style="margin-top:14px"><span class="small muted">Se usa después en →</span>' + t.usedBy.map(u => topicLink(u)).join('') + '</div>';
+  tail.innerHTML = '<div class="row" style="margin-top:22px">' + '<button class="btn' + (S.done.has(t.id) ? '' : ' pri') + '" id="doneBtn" type="button">' + (S.done.has(t.id) ? '✓ Terminado' : 'Marcar ' + unit + ' como terminado') + '</button>' + y + '</div>' +
+    '<nav class="pnav" aria-label="Navegación">' + (prev ? '<a href="#t-' + prev.id + '"><small>← ' + UNIT + ' anterior</small>' + esc(prev.title) + '</a>' : '<span></span>') + (next ? '<a class="nx" href="#t-' + next.id + '"><small>' + UNIT + ' siguiente →</small>' + esc(next.title) + '</a>' : '') + '</nav>';
   v.append(tail);
   $('#doneBtn', tail).addEventListener('click', () => { if (S.done.has(t.id)) S.done.delete(t.id); else S.done.add(t.id); saveDone(); rerender(true); });
   return v;
@@ -1450,20 +1450,20 @@ const DAY = 864e5, BOXDAYS = [0, 1, 2, 4, 8, 16, 32];
 function dueCards(topic) { const now = Date.now(); return CARDS.filter(c => (!topic || c.topic === topic) && (!S.cards[c.cid] || S.cards[c.cid].due <= now)); }
 function viewCards(topic) {
   const v = h('div'); const tt = topic && TMAP[topic];
-  v.append(h('h1', {}, 'Flashcards'), h('p', {class: 'lead', html: 'Cards you find hard come back sooner; easy ones wait longer. ' + (tt ? 'Topic: <b>' + esc(tt.title) + '</b>' : '')}));
+  v.append(h('h1', {}, 'Tarjetas'), h('p', {class: 'lead', html: 'Las tarjetas difíciles vuelven antes; las fáciles esperan más. ' + (tt ? 'Tema: <b>' + esc(tt.title) + '</b>' : '')}));
   const opts = h('div', {class: 'row'}); v.append(opts); const area = h('div'); v.append(area);
   let mode = 'due', deck = [], i = 0;
   const pickDeck = () => { const pool = CARDS.filter(c => !topic || c.topic === topic); deck = mode === 'due' ? shuffle(dueCards(topic)) : shuffle(pool.slice()); i = 0; draw(); };
-  const sel = h('select', {'aria-label': 'Choose topic'}, h('option', {value: ''}, 'All topics'), TOPICS.filter(t => (t.flashcards || []).length).map(t => h('option', {value: t.id, selected: t.id === topic}, t.num + '. ' + t.title)));
+  const sel = h('select', {'aria-label': 'Elegir tema'}, h('option', {value: ''}, 'Todos los temas'), TOPICS.filter(t => (t.flashcards || []).length).map(t => h('option', {value: t.id, selected: t.id === topic}, t.num + '. ' + t.title)));
   sel.addEventListener('change', () => { location.hash = '#cards' + (sel.value ? '--' + sel.value : ''); });
-  const seg = h('div', {class: 'seg'}, [['due', 'Due now'], ['all', 'All cards (cram)']].map(([m, l]) => h('button', {type: 'button', 'aria-pressed': String(m === mode), onclick: e => { mode = m; $$('button', seg).forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); pickDeck(); }}, l)));
+  const seg = h('div', {class: 'seg'}, [['due', 'Pendientes'], ['all', 'Todas']].map(([m, l]) => h('button', {type: 'button', 'aria-pressed': String(m === mode), onclick: e => { mode = m; $$('button', seg).forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); pickDeck(); }}, l)));
   opts.append(h('div', {style: 'flex:1 1 220px;max-width:340px'}, sel), seg);
-  function stats() { const pool = CARDS.filter(c => !topic || c.topic === topic); const learned = pool.filter(c => S.cards[c.cid] && S.cards[c.cid].box >= 3).length, seen = pool.filter(c => S.cards[c.cid]).length; return '<p class="small muted">' + pool.length + ' cards · ' + (pool.length - seen) + ' new · ' + learned + ' well learned · ' + dueCards(topic).length + ' due</p>'; }
+  function stats() { const pool = CARDS.filter(c => !topic || c.topic === topic); const learned = pool.filter(c => S.cards[c.cid] && S.cards[c.cid].box >= 3).length, seen = pool.filter(c => S.cards[c.cid]).length; return '<p class="small muted">' + pool.length + ' tarjetas · ' + (pool.length - seen) + ' nuevas · ' + learned + ' aprendidas · ' + dueCards(topic).length + ' pendientes</p>'; }
   function draw() {
-    if (!deck.length || i >= deck.length) { area.innerHTML = stats() + '<div class="card" style="text-align:center"><h3>🎉 ' + (deck.length ? 'Session complete!' : 'Nothing due right now.') + '</h3><p class="muted">' + (deck.length ? 'You reviewed ' + deck.length + ' cards.' : 'Come back later, or switch to “All cards” to cram.') + '</p></div>'; return; }
+    if (!deck.length || i >= deck.length) { area.innerHTML = stats() + '<div class="card" style="text-align:center"><h3>🎉 ' + (deck.length ? '¡Sesión terminada!' : 'No hay pendientes.') + '</h3><p class="muted">' + (deck.length ? 'Repasaste ' + deck.length + ' tarjetas.' : 'Vuelve luego o elige “Todas”.') + '</p></div>'; return; }
     const c = deck[i], t = TMAP[c.topic];
-    area.innerHTML = stats() + '<div class="small muted" style="text-align:center">Card ' + (i + 1) + ' of ' + deck.length + ' · ' + UNIT + ' ' + t.num + ': ' + esc(t.title) + '</div><div class="fc"><div class="fcin" tabindex="0" role="button" aria-label="Flip card"><div class="fcf"><span class="side">Question</span><div>' + md(c.c.front) + '</div><p class="small muted" style="position:absolute;bottom:8px">Tap to flip</p></div><div class="fcf back"><span class="side">Answer</span><div>' + md(c.c.back) + '</div></div></div></div><div class="fcbtns noprint" hidden>' +
-      [['again', 'Again', 'see it soon'], ['hard', 'Hard', 'same box'], ['good', 'Good', 'later'], ['easy', 'Easy', 'much later']].map(([k, l, s]) => '<button class="btn" data-g="' + k + '" type="button">' + l + '<small>' + s + '</small></button>').join('') + '</div>';
+    area.innerHTML = stats() + '<div class="small muted" style="text-align:center">Tarjeta ' + (i + 1) + ' de ' + deck.length + ' · ' + UNIT + ' ' + t.num + ': ' + esc(t.title) + '</div><div class="fc"><div class="fcin" tabindex="0" role="button" aria-label="Voltear tarjeta"><div class="fcf"><span class="side">Pregunta</span><div>' + md(c.c.front) + '</div><p class="small muted" style="position:absolute;bottom:8px">Toca para voltear</p></div><div class="fcf back"><span class="side">Respuesta</span><div>' + md(c.c.back) + '</div></div></div></div><div class="fcbtns noprint" hidden>' +
+      [['again', 'Otra vez', 'pronto'], ['hard', 'Difícil', 'igual'], ['good', 'Bien', 'luego'], ['easy', 'Fácil', 'mucho después']].map(([k, l, s]) => '<button class="btn" data-g="' + k + '" type="button">' + l + '<small>' + s + '</small></button>').join('') + '</div>';
     renderMath(area); const fc = $('.fc', area), btns = $('.fcbtns', area);
     const flip = () => { fc.classList.toggle('flip'); btns.hidden = false; }; $('.fcin', area).addEventListener('click', flip); $('.fcin', area).addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
     $$('[data-g]', btns).forEach(b => b.addEventListener('click', () => { const st = S.cards[c.cid] || {box: 0, due: 0}; const g = b.dataset.g;
@@ -1475,23 +1475,23 @@ function viewCards(topic) {
 }
 /* ---------- practice quiz (mixed) ---------- */
 function viewPractice() {
-  const v = h('div'); v.append(h('h1', {}, 'Practice quiz'), h('p', {class: 'lead'}, 'Mixed questions with instant feedback. Pick the topics and how many questions you want.'));
+  const v = h('div'); v.append(h('h1', {}, 'Preguntas de práctica'), h('p', {class: 'lead'}, 'Preguntas mezcladas con respuesta al momento. Elige temas y cantidad.'));
   const chosen = new Set(TOPICS.map(t => t.id)); let n = 10, wrongOnly = false;
   const setup = h('div', {class: 'card'}); v.append(setup); const area = h('div'); v.append(area);
   const chips = h('div', {class: 'chips'}, TOPICS.filter(t => QUIZ.some(q => q.topic === t.id)).map(t => { const b = h('button', {class: 'chip acc', type: 'button', 'aria-pressed': 'true'}, t.num + '. ' + t.title); b.addEventListener('click', () => { if (chosen.has(t.id)) { chosen.delete(t.id); b.className = 'chip'; b.setAttribute('aria-pressed', 'false'); } else { chosen.add(t.id); b.className = 'chip acc'; b.setAttribute('aria-pressed', 'true'); } }); return b; }));
-  const seg = h('div', {class: 'seg'}, [5, 10, 20].map(k => h('button', {type: 'button', 'aria-pressed': String(k === n), onclick: e => { n = k; $$('button', seg).forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); }}, k + ' questions')));
-  const wo = h('label', {class: 'row small'}, h('input', {type: 'checkbox', onchange: e => wrongOnly = e.target.checked}), 'Only questions I got wrong or haven’t tried');
-  setup.append(h('div', {class: 'small muted', style: 'font-weight:700'}, UNITS), chips, h('div', {class: 'row', style: 'margin-top:12px'}, seg, wo), h('div', {style: 'margin-top:12px'}, h('button', {class: 'btn pri', type: 'button', onclick: start}, 'Start')));
+  const seg = h('div', {class: 'seg'}, [5, 10, 20].map(k => h('button', {type: 'button', 'aria-pressed': String(k === n), onclick: e => { n = k; $$('button', seg).forEach(b => b.setAttribute('aria-pressed', String(b === e.target))); }}, k + ' preguntas')));
+  const wo = h('label', {class: 'row small'}, h('input', {type: 'checkbox', onchange: e => wrongOnly = e.target.checked}), 'Solo las falladas o sin intentar');
+  setup.append(h('div', {class: 'small muted', style: 'font-weight:700'}, UNITS), chips, h('div', {class: 'row', style: 'margin-top:12px'}, seg, wo), h('div', {style: 'margin-top:12px'}, h('button', {class: 'btn pri', type: 'button', onclick: start}, 'Empezar')));
   function start() {
     let pool = QUIZ.filter(q => chosen.has(q.topic) && (!wrongOnly || !(S.qstats[q.qid] && S.qstats[q.qid].ok)));
-    if (!pool.length) { area.innerHTML = '<div class="callout note"><div class="ct">No questions match</div>Try more topics or untick the filter.</div>'; return; }
+    if (!pool.length) { area.innerHTML = '<div class="callout note"><div class="ct">No hay preguntas</div>Elige más temas o quita el filtro.</div>'; return; }
     const items = shuffle(pool.slice()).slice(0, n); let i = 0, score = 0; const res = [];
     setup.hidden = true;
     const step = () => { area.innerHTML = ''; if (i >= items.length) return results();
-      area.append(h('div', {class: 'spread small muted'}, h('span', {}, 'Question ' + (i + 1) + ' of ' + items.length), h('span', {}, 'Score ' + score)), h('div', {class: 'prog'}, h('i', {style: 'width:' + (i / items.length * 100) + '%'})));
-      const it = items[i]; area.append(questionCard(it.q, it.qid, {topic: it.topic, onResult: ok => { if (res[i] === undefined) { res[i] = ok; if (ok) score++; } }, next: () => { if (res[i] === undefined) res[i] = false; i++; step(); scrollTo(0, 0); }, nextLabel: i === items.length - 1 ? 'See results ›' : 'Next ›'})); hydrate(area); };
+      area.append(h('div', {class: 'spread small muted'}, h('span', {}, 'Pregunta ' + (i + 1) + ' de ' + items.length), h('span', {}, 'Puntos ' + score)), h('div', {class: 'prog'}, h('i', {style: 'width:' + (i / items.length * 100) + '%'})));
+      const it = items[i]; area.append(questionCard(it.q, it.qid, {topic: it.topic, onResult: ok => { if (res[i] === undefined) { res[i] = ok; if (ok) score++; } }, next: () => { if (res[i] === undefined) res[i] = false; i++; step(); scrollTo(0, 0); }, nextLabel: i === items.length - 1 ? 'Ver resultados ›' : 'Siguiente ›'})); hydrate(area); };
     const results = () => { const per = {}; items.forEach((it, k) => { const p = per[it.topic] = per[it.topic] || [0, 0]; p[1]++; if (res[k]) p[0]++; });
-      area.innerHTML = '<div class="card"><div class="score">' + score + ' / ' + items.length + '</div><p class="muted">' + (score / items.length >= .8 ? 'Excellent work!' : score / items.length >= .5 ? 'Good effort. Revise the weaker topics below.' : 'Keep going: re-read the topics below, then try again.') + '</p>' + topicBars(per) + '<div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="again">New quiz</button></div></div>';
+      area.innerHTML = '<div class="card"><div class="score">' + score + ' / ' + items.length + '</div><p class="muted">' + (score / items.length >= .8 ? '¡Excelente!' : score / items.length >= .5 ? 'Buen intento. Repasa los temas flojos.' : 'Sigue: relee los temas y vuelve a intentar.') + '</p>' + topicBars(per) + '<div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="again">Nueva ronda</button></div></div>';
       $('#again', area).addEventListener('click', () => { setup.hidden = false; area.innerHTML = ''; }); };
     step();
   }
@@ -1562,9 +1562,9 @@ function liveScreen(run) {
     const [si, ii] = run.cur, s = run.secs[si], it = s.items[ii], qq = QBY(it.qid), q = TQ(qq, it); it.vis = true; const k = all.findIndex(([a, b]) => a === si && b === ii);
     qbox.innerHTML = '<div class="card q"><div class="qh"><span class="chip acc">Q' + (k + 1) + ' of ' + all.length + '</span><span>' + esc(s.name) + '</span><span>' + s.marks + ' mark' + (s.marks > 1 ? 's' : '') + (s.negative ? ' · −' + s.negative + ' if wrong' : '') + '</span></div><div class="qt">' + qText(q) + '</div><div class="ans"></div><div class="row" style="margin-top:14px"><button class="btn sm" type="button" data-a="prev">‹ Previous</button><button class="btn sm" type="button" data-a="mark">' + (it.mk ? '★ Unmark' : '☆ Mark for review') + '</button><button class="btn sm" type="button" data-a="clear">Clear response</button><button class="btn sm pri" type="button" data-a="next">Save &amp; next ›</button></div></div>';
     const A = $('.ans', qbox);
-    if (q.type === 'mcq' || q.type === 'multi') { const ol = h('div', {class: 'opts'}); q.options.forEach((o, i) => { const sel = q.type === 'mcq' ? it.r === i : it.r.includes(i); const b = h('button', {class: 'opt' + (sel ? ' sel' : ''), type: 'button', html: '<span class="lt">' + LET[i] + '</span><span class="tx">' + mdi(o) + '</span>'}); b.addEventListener('click', () => { if (q.type === 'mcq') it.r = it.r === i ? null : i; else { const x = it.r.indexOf(i); if (x >= 0) it.r.splice(x, 1); else it.r.push(i); } save(); drawQ(); drawPal(); drawBar(); }); ol.append(b); }); A.append(ol); if (q.type === 'multi') A.append(h('p', {class: 'small muted'}, 'Select all that apply.')); }
-    else if (q.type === 'numeric') { const inp = h('input', {type: 'text', inputmode: 'decimal', value: it.r == null ? '' : it.r, placeholder: 'Type a number', 'aria-label': 'Your answer'}); inp.addEventListener('input', () => { it.r = inp.value; save(); drawPal(); drawBar(); }); A.append(h('div', {class: 'numrow'}, inp, q.unit ? h('span', {}, q.unit) : null)); }
-    else { const ta = h('textarea', {placeholder: 'Write your answer. You will compare it with the model answer after submitting.', 'aria-label': 'Your answer'}); ta.value = it.r || ''; ta.addEventListener('input', () => { it.r = ta.value; save(); drawPal(); drawBar(); }); A.append(ta); }
+    if (q.type === 'mcq' || q.type === 'multi') { const ol = h('div', {class: 'opts'}); q.options.forEach((o, i) => { const sel = q.type === 'mcq' ? it.r === i : it.r.includes(i); const b = h('button', {class: 'opt' + (sel ? ' sel' : ''), type: 'button', html: '<span class="lt">' + LET[i] + '</span><span class="tx">' + mdi(o) + '</span>'}); b.addEventListener('click', () => { if (q.type === 'mcq') it.r = it.r === i ? null : i; else { const x = it.r.indexOf(i); if (x >= 0) it.r.splice(x, 1); else it.r.push(i); } save(); drawQ(); drawPal(); drawBar(); }); ol.append(b); }); A.append(ol); if (q.type === 'multi') A.append(h('p', {class: 'small muted'}, 'Marca todas las correctas.')); }
+    else if (q.type === 'numeric') { const inp = h('input', {type: 'text', inputmode: 'decimal', value: it.r == null ? '' : it.r, placeholder: 'Type a number', 'aria-label': 'Tu respuesta'}); inp.addEventListener('input', () => { it.r = inp.value; save(); drawPal(); drawBar(); }); A.append(h('div', {class: 'numrow'}, inp, q.unit ? h('span', {}, q.unit) : null)); }
+    else { const ta = h('textarea', {placeholder: 'Write your answer. You will compare it with the model answer after submitting.', 'aria-label': 'Tu respuesta'}); ta.value = it.r || ''; ta.addEventListener('input', () => { it.r = ta.value; save(); drawPal(); drawBar(); }); A.append(ta); }
     $$('[data-a]', qbox).forEach(b => b.addEventListener('click', () => { const a = b.dataset.a;
       if (a === 'mark') { it.mk = !it.mk; save(); drawQ(); drawPal(); return; }
       if (a === 'clear') { it.r = q.type === 'multi' ? [] : null; save(); drawQ(); drawPal(); drawBar(); return; }
@@ -1589,7 +1589,7 @@ function resultScreen(run) {
       let y = '<div class="qh"><span class="chip acc">Q' + k + '</span><span>' + esc(s.name) + '</span><span>' + (it.ok === true ? '✓ ' : it.ok === false ? '✗ ' : '') + fmtNum(it.got || 0, 2) + ' / ' + s.marks + '</span><a href="#t-' + qq.topic + '" class="small">' + UNIT + ' ' + TMAP[qq.topic].num + ': ' + esc(TMAP[qq.topic].title) + '</a></div><div class="qt">' + qText(q) + '</div>';
       const yours = it.r == null || it.r === '' || (Array.isArray(it.r) && !it.r.length) ? '<i>Not answered</i>' : q.type === 'mcq' ? '(' + LET[it.r] + ') ' + mdi(q.options[it.r]) : q.type === 'multi' ? it.r.map(i => '(' + LET[i] + ')').join(' ') : q.type === 'numeric' ? esc(it.r) : md(it.r);
       y += '<p><b>Your answer:</b> ' + yours + '</p>';
-      if (q.type === 'short') { y += '<div class="fb neu"><h4>Model answer</h4>' + md(q.model || '') + (q.points ? '<p><b>Tick each marking point your answer covered:</b></p><div class="points">' + q.points.map((pt, j) => '<label><input type="checkbox" data-j="' + j + '"' + (it.pts && it.pts[j] ? ' checked' : '') + '> <span>' + mdi(pt) + '</span></label>').join('') + '</div>' : '<div class="row"><button class="btn sm" data-self="1" type="button">Full marks</button><button class="btn sm" data-self="0.5" type="button">Half</button><button class="btn sm" data-self="0" type="button">Zero</button></div>') + (q.solution ? stepsHTML(q.solution) : '') + '</div>'; }
+      if (q.type === 'short') { y += '<div class="fb neu"><h4>Respuesta modelo</h4>' + md(q.model || '') + (q.points ? '<p><b>Tick each marking point your answer covered:</b></p><div class="points">' + q.points.map((pt, j) => '<label><input type="checkbox" data-j="' + j + '"' + (it.pts && it.pts[j] ? ' checked' : '') + '> <span>' + mdi(pt) + '</span></label>').join('') + '</div>' : '<div class="row"><button class="btn sm" data-self="1" type="button">Full marks</button><button class="btn sm" data-self="0.5" type="button">Half</button><button class="btn sm" data-self="0" type="button">Zero</button></div>') + (q.solution ? stepsHTML(q.solution) : '') + '</div>'; }
       else y += feedbackHTML(q, it.ok === true, it.r).replace('<h4>✗ Not quite</h4>', it.ok == null ? '<h4>Not answered</h4>' : '<h4>✗ Not quite</h4>');
       c.innerHTML = y; v.append(c);
       $$('input[data-j]', c).forEach(cb => cb.addEventListener('change', () => { it.pts = $$('input[data-j]', c).map(x => x.checked); it.self = it.pts.filter(Boolean).length / q.points.length; draw(); hydrate(v); }));
@@ -1601,28 +1601,28 @@ function resultScreen(run) {
 /* ---------- glance sheet ---------- */
 function collectCallouts(blocks, kinds, out, t) { (blocks || []).forEach(b => { if (b.type === 'callout' && kinds.includes(b.kind)) out.push({b, t}); if (b.blocks) collectCallouts(b.blocks, kinds, out, t); }); return out; }
 function viewGlance() {
-  const v = h('div'); let x = '<div class="spread"><h1 style="margin:0">' + PUR.glance + '</h1>' + (FRAMED ? '<span class="small muted noprint">To print, open the book in its own browser tab.</span>' : '<button class="btn noprint" type="button" id="printBtn">🖨 Print / save PDF</button>') + '</div><p class="lead">' + esc(PUR.lead(unit)) + '</p><div class="glance">';
+  const v = h('div'); let x = '<div class="spread"><h1 style="margin:0">' + PUR.glance + '</h1>' + (FRAMED ? '<span class="small muted noprint">Para imprimir, abre el libro en su propia pestaña.</span>' : '<button class="btn noprint" type="button" id="printBtn">🖨 Imprimir / guardar PDF</button>') + '</div><p class="lead">' + esc(PUR.lead(unit)) + '</p><div class="glance">';
   TOPICS.forEach(t => { const cs = collectCallouts(t.blocks, ['pattern', 'trick', 'mistake', 'exam', 'key'], [], t).concat((t.examples || []).flatMap(ex => collectCallouts(ex.blocks, ['pattern', 'trick', 'mistake', 'exam'], [], t)));
     x += '<div class="gt"><h3><a href="#t-' + t.id + '">' + t.num + '. ' + esc(t.title) + '</a></h3>';
     if (t.keyPoints && t.keyPoints.length) x += '<ul>' + t.keyPoints.map(k => '<li>' + mdi(k) + '</li>').join('') + '</ul>';
-    if (t.formulas && t.formulas.length) x += '<div class="gl">Formulas</div>' + t.formulas.map(f => '<div class="mblock"><span class="m md" data-tex="' + esc(f.tex) + '"' + (f.say ? ' data-say="' + esc(f.say) + '"' : '') + '></span>' + (f.label ? ' <span class="small muted">' + mdi(f.label) + '</span>' : '') + '</div>').join('');
-    if (cs.length) x += '<div class="gl">Patterns, tricks &amp; traps</div><ul>' + cs.map(({b}) => '<li><b>' + ({pattern: '🔁', trick: '⚡', mistake: '⚠️', exam: '📝', key: '🔑'}[b.kind]) + (b.title ? ' ' + mdi(b.title) + ':' : '') + '</b> ' + mdi(String(b.glance || b.text || b.simple || '').split(/\n\s*\n/)[0]) + '</li>').join('') + '</ul>';
+    if (t.formulas && t.formulas.length) x += '<div class="gl">Fórmulas</div>' + t.formulas.map(f => '<div class="mblock"><span class="m md" data-tex="' + esc(f.tex) + '"' + (f.say ? ' data-say="' + esc(f.say) + '"' : '') + '></span>' + (f.label ? ' <span class="small muted">' + mdi(f.label) + '</span>' : '') + '</div>').join('');
+    if (cs.length) x += '<div class="gl">Patrones, trucos y errores</div><ul>' + cs.map(({b}) => '<li><b>' + ({pattern: '🔁', trick: '⚡', mistake: '⚠️', exam: '📝', key: '🔑'}[b.kind]) + (b.title ? ' ' + mdi(b.title) + ':' : '') + '</b> ' + mdi(String(b.glance || b.text || b.simple || '').split(/\n\s*\n/)[0]) + '</li>').join('') + '</ul>';
     x += '</div>'; });
   v.innerHTML = x + '</div>' + (BOOK.glanceExtra ? '<div class="card">' + md(BOOK.glanceExtra) + '</div>' : ''); const lb = listenBtn(); if (lb) $('.lead', v).after(lb); const pb = $('#printBtn', v); if (pb) pb.addEventListener('click', () => { try { window.print(); } catch (e) {} }); return v;
 }
 /* ---------- patterns ---------- */
 function viewPatterns() {
-  const v = h('div'); const kinds = [['pattern', '🔁 Patterns'], ['trick', '⚡ Tricks'], ['mistake', '⚠️ Common mistakes'], ['exam', '📝 Exam tips']].filter(k => k[0] !== 'exam' || PUR.examTips); const on = new Set(kinds.map(k => k[0]));
-  v.append(h('h1', {}, 'Patterns & tricks'), h('p', {class: 'lead'}, 'Recurring patterns to recognise, shortcuts that save time, and ' + PUR.traps + ', gathered from every ' + unit + '.'));
+  const v = h('div'); const kinds = [['pattern', '🔁 Patrones'], ['trick', '⚡ Trucos'], ['mistake', '⚠️ Errores comunes'], ['exam', '📝 Consejos de examen']].filter(k => k[0] !== 'exam' || PUR.examTips); const on = new Set(kinds.map(k => k[0]));
+  v.append(h('h1', {}, 'Patrones y trucos'), h('p', {class: 'lead'}, 'Patrones, atajos y ' + PUR.traps + ', reunidos de cada ' + unit + '.'));
   const chips = h('div', {class: 'chips noprint'}); const list = h('div'); v.append(chips, list);
   kinds.forEach(([k, l]) => { const b = h('button', {class: 'chip acc', type: 'button', 'aria-pressed': 'true'}, l); b.addEventListener('click', () => { if (on.has(k)) { on.delete(k); b.className = 'chip'; } else { on.add(k); b.className = 'chip acc'; } b.setAttribute('aria-pressed', String(on.has(k))); draw(); }); chips.append(b); });
   function draw() { let x = ''; TOPICS.forEach(t => { const cs = collectCallouts(t.blocks, [...on], [], t).concat((t.examples || []).flatMap(ex => collectCallouts(ex.blocks, [...on], [], t))); if (!cs.length) return; x += '<h3><a href="#t-' + t.id + '">' + UNIT + ' ' + t.num + ': ' + esc(t.title) + '</a></h3>' + cs.map(({b}) => blockHTML(b)).join(''); });
-    list.innerHTML = x || '<p class="muted">Nothing here yet.</p>'; hydrate(list); }
+    list.innerHTML = x || '<p class="muted">Aún no hay nada.</p>'; hydrate(list); }
   draw(); return v;
 }
 /* ---------- sources ---------- */
 function viewSources() {
-  const v = h('div'); v.innerHTML = '<h1>Sources</h1><p class="lead">Where the content in this book comes from. Numbers match the [n] markers in the text.</p><ol>' + SOURCES.map(s => '<li class="blk" id="src-' + esc(s.id) + '" style="margin:10px 0"><b>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>' : esc(s.title)) + '</b>' + (s.author ? ' · ' + esc(s.author) : '') + (s.year ? ' (' + esc(s.year) + ')' : '') + (s.note ? '<br><span class="small muted">' + mdi(s.note) + '</span>' : '') + '</li>').join('') + '</ol>' + (BOOK.meta && BOOK.meta.disclaimer ? '<p class="small muted">' + mdi(BOOK.meta.disclaimer) + '</p>' : ''); return v;
+  const v = h('div'); v.innerHTML = '<h1>Fuentes</h1><p class="lead">De dónde sale el contenido. Los números coinciden con las marcas [n] del texto.</p><ol>' + SOURCES.map(s => '<li class="blk" id="src-' + esc(s.id) + '" style="margin:10px 0"><b>' + (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>' : esc(s.title)) + '</b>' + (s.author ? ' · ' + esc(s.author) : '') + (s.year ? ' (' + esc(s.year) + ')' : '') + (s.note ? '<br><span class="small muted">' + mdi(s.note) + '</span>' : '') + '</li>').join('') + '</ol>' + (BOOK.meta && BOOK.meta.disclaimer ? '<p class="small muted">' + mdi(BOOK.meta.disclaimer) + '</p>' : ''); return v;
 }
 
 /* ================= reader tools: search, listen, backup, shortcuts ================= */
@@ -1647,18 +1647,18 @@ function searchIndex() {
     add(base, UNIT, 6, t, () => join(t.title, t.summary));
     const walk = bs => (bs || []).forEach(b => {
       if (b.type === 'widget' && !F.interactives) return; if (b.type === 'callout' && !F.patterns && (b.kind === 'pattern' || b.kind === 'trick')) return;
-      const kind = {heading: 'Section', callout: 'Note', code: 'Code', table: 'Table', math: 'Formula', widget: 'Interactive', steps: 'Steps', svg: 'Figure', figure: 'Figure'}[b.type] || 'Text';
+      const kind = {heading: 'Sección', callout: 'Nota', code: 'Código', table: 'Tabla', math: 'Fórmula', widget: 'Interactivo', steps: 'Pasos', svg: 'Figura', figure: 'Figura'}[b.type] || 'Texto';
       add(base + '--' + (b.id || b._a), kind, b.type === 'heading' ? 4 : b.type === 'callout' ? 2 : 1, t, L => !showAt(b, L) ? '' :
         join(b.title, b.summary, pick(b, 'text', L), b.label, b.tex ? texToWords(b.tex) : null, b.code, (b.items || []).map(x => typeof x === 'string' ? x : pick(x, 'text', L)), b.head, b.rows, steps(b.steps, L), b.answer, b.caption));
       walk(b.blocks); });
     walk(t.blocks);
-    if (F.examples) (t.examples || []).forEach(x => { add(base + '--' + (x.id || x._a), 'Example', 2, t, L => join(x.title, pick(x, 'problem', L), steps(x.steps, L), x.answer, x.check)); walk(x.blocks); });
-    (t.keyPoints || []).forEach(k => add(base + '--summary', 'Summary', 3, t, () => k));
+    if (F.examples) (t.examples || []).forEach(x => { add(base + '--' + (x.id || x._a), 'Ejemplo', 2, t, L => join(x.title, pick(x, 'problem', L), steps(x.steps, L), x.answer, x.check)); walk(x.blocks); });
+    (t.keyPoints || []).forEach(k => add(base + '--summary', 'Resumen', 3, t, () => k));
     (t.formulas || []).forEach(f => add(base + '--summary', 'Formula', 2, t, () => join(f.label, texToWords(f.tex))));
-    if (F.quizzes) (t.quiz || []).forEach(q => add(base + '--quiz', 'Exercise', 1, t, () => q.q));
-    if (F.flashcards) (t.flashcards || []).forEach(c => add('#cards--' + t.id, 'Flashcard', 1, t, () => join(c.front, c.back)));
+    if (F.quizzes) (t.quiz || []).forEach(q => add(base + '--quiz', 'Ejercicio', 1, t, () => q.q));
+    if (F.flashcards) (t.flashcards || []).forEach(c => add('#cards--' + t.id, 'Tarjeta', 1, t, () => join(c.front, c.back)));
   });
-  if (F.citations) SOURCES.forEach(s => add('#sources--' + s.id, 'Source', 1, null, () => join(s.title, s.author, s.note)));
+  if (F.citations) SOURCES.forEach(s => add('#sources--' + s.id, 'Fuente', 1, null, () => join(s.title, s.author, s.note)));
   return INDEX;
 }
 function searchBook(query) {
@@ -1687,24 +1687,24 @@ function openSearch() {
   if (!F.search || $('#modal-root').firstChild) return; hush(); closePop(); closeNav();
   const root = $('#modal-root'), back = document.activeElement; let hits = [], sel = 0, more = 30;
   const close = () => { root.innerHTML = ''; if (back && back.isConnected && back.focus) back.focus({preventScroll: true}); };
-  const inp = h('input', {type: 'text', id: 'findBox', placeholder: 'Search the whole book', 'aria-label': 'Search the whole book', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': 'findList', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search'});
-  const list = h('div', {id: 'findList', role: 'listbox', 'aria-label': 'Results'}), note = h('p', {class: 'small muted', role: 'status', style: 'margin:8px 2px'}, 'Searches every ' + unit + ', at every level.');
+  const inp = h('input', {type: 'text', id: 'findBox', placeholder: 'Buscar en el libro', 'aria-label': 'Buscar en el libro', role: 'combobox', 'aria-expanded': 'false', 'aria-controls': 'findList', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'search'});
+  const list = h('div', {id: 'findList', role: 'listbox', 'aria-label': 'Resultados'}), note = h('p', {class: 'small muted', role: 'status', style: 'margin:8px 2px'}, 'Busca en cada ' + unit + ' y en todos los niveles.');
   const paint = () => { $$('[role=option]', list).forEach((a, k) => a.setAttribute('aria-selected', String(k === sel))); const a = $('#hit' + sel, list); if (a) { a.scrollIntoView({block: 'nearest'}); inp.setAttribute('aria-activedescendant', a.id); } else inp.removeAttribute('aria-activedescendant'); };
   const show = () => {
-    list.innerHTML = hits.slice(0, more).map((z, k) => '<a role="option" tabindex="-1" id="hit' + k + '" data-k="' + k + '" href="' + esc(z.x.href) + '"><span class="ft">' + snippet(z) + '</span><small>' + esc(z.x.kind + (z.x.t ? ' · ' + z.x.t.num + '. ' + z.x.t.title : '')) + (z.L !== S.level ? ' · <b>opens in ' + esc(LEVEL_NAMES[z.L] || z.L) + '</b>' : '') + '</small></a>').join('') + (hits.length > more ? '<button class="btn sm" type="button" data-more>Show more</button>' : '');
+    list.innerHTML = hits.slice(0, more).map((z, k) => '<a role="option" tabindex="-1" id="hit' + k + '" data-k="' + k + '" href="' + esc(z.x.href) + '"><span class="ft">' + snippet(z) + '</span><small>' + esc(z.x.kind + (z.x.t ? ' · ' + z.x.t.num + '. ' + z.x.t.title : '')) + (z.L !== S.level ? ' · <b>se abre en ' + esc(LEVEL_NAMES[z.L] || z.L) + '</b>' : '') + '</small></a>').join('') + (hits.length > more ? '<button class="btn sm" type="button" data-more>Ver más</button>' : '');
     inp.setAttribute('aria-expanded', String(!!hits.length)); paint();
   };
-  const run = () => { hits = searchBook(inp.value); sel = 0; more = 30; list.scrollTop = 0; show(); note.textContent = !inp.value.trim() ? 'Searches every ' + unit + ', at every level.' : hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'Nothing found. Try one word, or a shorter part of it.'; };
+  const run = () => { hits = searchBook(inp.value); sel = 0; more = 30; list.scrollTop = 0; show(); note.textContent = !inp.value.trim() ? 'Busca en cada ' + unit + ' y en todos los niveles.' : hits.length ? hits.length + (hits.length === 1 ? ' resultado' : ' resultados') : 'Sin resultados. Prueba con una sola palabra.'; };
   const go = z => { if (!z) return; root.innerHTML = ''; if (z.L !== S.level) { S.level = z.L; store.set('level', z.L); syncLevel(); } if (location.hash === z.x.href) render(false); else location.hash = z.x.href; };
   inp.addEventListener('input', run);
   list.addEventListener('click', e => { if (e.target.closest('[data-more]')) { more += 30; show(); return; } const a = e.target.closest('[data-k]'); if (a && !e.ctrlKey && !e.metaKey) { e.preventDefault(); go(hits[+a.dataset.k]); } });
-  const shut = h('button', {class: 'iconbtn', type: 'button', 'aria-label': 'Close search', onclick: close}, '✕');
+  const shut = h('button', {class: 'iconbtn', type: 'button', 'aria-label': 'Cerrar búsqueda', onclick: close}, '✕');
   const bg = h('div', {class: 'mb find', onclick: e => { if (e.target === bg) close(); }, onkeydown: e => {
     if (e.key === 'Escape') { e.preventDefault(); close(); }
     else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && hits.length) { e.preventDefault(); const n = Math.min(hits.length, more); sel = (sel + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; paint(); }
     else if (e.key === 'Enter' && e.target === inp && !e.isComposing) { e.preventDefault(); go(hits[sel]); }
     else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === inp ? shut : inp).focus(); }
-  }}, h('div', {class: 'md', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Search'}, h('div', {class: 'row findrow'}, inp, shut), note, list));
+  }}, h('div', {class: 'md', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Buscar'}, h('div', {class: 'row findrow'}, inp, shut), note, list));
   root.replaceChildren(bg); inp.focus();
 }
 
@@ -1737,23 +1737,23 @@ function listen() {
   if (VOICE) { hush(); return; } const vs = voices(); if (!vs.length) return; const els = spokenParts(); if (!els.length) return;
   let i = scrollY < 120 ? 0 : els.findIndex(e => e.getBoundingClientRect().bottom > 100); if (i < 0) i = 0;
   const b = (icon, label, fn) => h('button', {class: 'iconbtn', type: 'button', 'aria-label': label, title: label, html: svgIcon(ICON[icon]), onclick: fn});
-  const pp = b('pause', 'Pause', () => { v.paused = !v.paused; pp.innerHTML = svgIcon(ICON[v.paused ? 'play' : 'pause']); pp.title = v.paused ? 'Play' : 'Pause'; pp.setAttribute('aria-label', pp.title); if (v.paused) { v.run++; SYN.cancel(); } else say(); });
-  const rate = h('button', {class: 'btn sm', type: 'button', title: 'Reading speed', 'aria-label': 'Reading speed ' + S.rate, onclick: () => { S.rate = RATES[(RATES.indexOf(S.rate) + 1) % RATES.length]; store.set('rate', S.rate); rate.textContent = S.rate + '×'; rate.setAttribute('aria-label', 'Reading speed ' + S.rate); if (!v.paused) say(); }}, S.rate + '×');
+  const pp = b('pause', 'Pausa', () => { v.paused = !v.paused; pp.innerHTML = svgIcon(ICON[v.paused ? 'play' : 'pause']); pp.title = v.paused ? 'Reproducir' : 'Pausa'; pp.setAttribute('aria-label', pp.title); if (v.paused) { v.run++; SYN.cancel(); } else say(); });
+  const rate = h('button', {class: 'btn sm', type: 'button', title: 'Velocidad de lectura', 'aria-label': 'Velocidad de lectura ' + S.rate, onclick: () => { S.rate = RATES[(RATES.indexOf(S.rate) + 1) % RATES.length]; store.set('rate', S.rate); rate.textContent = S.rate + '×'; rate.setAttribute('aria-label', 'Velocidad de lectura ' + S.rate); if (!v.paused) say(); }}, S.rate + '×');
   const move = d => { i = Math.max(0, Math.min(els.length - 1, i + d)); v.k = 0; if (v.paused) mark(); else say(); };
-  const v = VOICE = {run: 0, k: 0, paused: false, at: null, bar: h('div', {class: 'voicebar noprint', role: 'group', 'aria-label': 'Read aloud'}, b('prev', 'Previous paragraph', () => move(-1)), pp, b('next', 'Next paragraph', () => move(1)), rate, b('stop', 'Stop reading', hush))};
+  const v = VOICE = {run: 0, k: 0, paused: false, at: null, bar: h('div', {class: 'voicebar noprint', role: 'group', 'aria-label': 'Leer en voz alta'}, b('prev', 'Párrafo anterior', () => move(-1)), pp, b('next', 'Párrafo siguiente', () => move(1)), rate, b('stop', 'Detener', hush))};
   const mark = () => { if (v.at === els[i]) return; if (v.at) v.at.classList.remove('reading'); v.at = els[i]; v.at.classList.add('reading'); const r = v.at.getBoundingClientRect(); if (r.top < 80 || r.bottom > innerHeight - 110) v.at.scrollIntoView({block: r.height > innerHeight - 220 ? 'start' : 'center'}); };
   function say() {
     const run = ++v.run, ps = pieces(spoken(els[i])); SYN.cancel(); mark();
     const step = () => { if (VOICE !== v || run !== v.run) return; if (v.k >= ps.length) { v.k = 0; if (++i < els.length) say(); else hush(); return; }
       const u = v.u = new SpeechSynthesisUtterance(ps[v.k]), vo = vs.find(x => x.voiceURI === S.voice) || vs[0]; u.voice = vo; u.lang = vo.lang; u.rate = S.rate;
       u.onend = () => { if (VOICE === v && run === v.run) { v.k++; step(); } };
-      u.onerror = e => { if (VOICE === v && run === v.run && e.error !== 'interrupted' && e.error !== 'canceled') { hush(); toast('This browser could not read the page aloud.'); } };
+      u.onerror = e => { if (VOICE === v && run === v.run && e.error !== 'interrupted' && e.error !== 'canceled') { hush(); toast('Este navegador no pudo leer en voz alta.'); } };
       SYN.speak(u); };
     step();
   }
   document.body.append(v.bar); document.body.classList.add('voiceon'); say();
 }
-const listenBtn = () => SYN && F.listen ? h('button', {class: 'btn sm noprint listenbtn', type: 'button', hidden: !voices().length, title: 'Read this page aloud', onclick: listen, html: svgIcon(ICON.listen) + ' Listen'}) : null;
+const listenBtn = () => SYN && F.listen ? h('button', {class: 'btn sm noprint listenbtn', type: 'button', hidden: !voices().length, title: 'Leer esta página', onclick: listen, html: svgIcon(ICON.listen) + ' Escuchar'}) : null;
 if (SYN && F.listen) { try { SYN.addEventListener('voiceschanged', () => $$('.listenbtn').forEach(x => { x.hidden = !voices().length; })); } catch (e) {} addEventListener('pagehide', () => { if (VOICE) hush(); }); }
 
 /* ---------- progress backup: a file, or text to copy where downloads are blocked ---------- */
@@ -1780,29 +1780,29 @@ function readBackup(text) {
   return {data, saved: new Date(o.saved)};
 }
 function applyBackup(data) { PROGRESS.concat('testRun').forEach(k => store.del(k)); store.keys().filter(k => k.startsWith('w:')).forEach(k => store.del(k)); Object.keys(data).forEach(k => store.set(k, data[k])); Object.assign(S, loadState()); applyTheme(); syncLevel(); rerender(); }
-const countOf = (n, w) => n + ' ' + w + (n === 1 ? '' : 's'), summaryOf = d => (d.done || []).length + ' of ' + TOPICS.length + ' ' + UNITS.toLowerCase() + ' done, ' + countOf(Object.keys(d.qstats || {}).length, 'question') + ' answered and ' + countOf(Object.keys(d.cards || {}).length, 'flashcard') + ' seen';
+const countOf = (n, w) => n + ' ' + w + (n === 1 ? '' : 's'), summaryOf = d => (d.done || []).length + ' de ' + TOPICS.length + ' ' + UNITS.toLowerCase() + ' terminados, ' + countOf(Object.keys(d.qstats || {}).length, 'pregunta') + ' respondidas y ' + countOf(Object.keys(d.cards || {}).length, 'tarjeta') + ' vistas';
 function openBackup() {
   if (!F.backup || $('#modal-root').firstChild) return; closePop();
   const o = backupData(), code = packText(o), msg = h('p', {class: 'small', role: 'status', style: 'min-height:1.5em;margin:8px 0 0'});
-  const out = h('textarea', {readonly: true, class: 'bk', 'aria-label': 'Your progress as text', onfocus: e => e.target.select()}); out.value = code;
-  const inp = h('textarea', {class: 'bk', placeholder: 'Paste your backup text here', 'aria-label': 'Paste your backup text', autocomplete: 'off', spellcheck: 'false'});
-  const file = h('input', {type: 'file', accept: '.json,.txt,application/json,text/plain', hidden: true, onchange: async () => { const f = file.files[0]; if (f) try { restore(await f.text()); } catch (e) { msg.textContent = 'That file could not be read.'; } }});
-  const copy = async () => { try { await navigator.clipboard.writeText(code); msg.textContent = 'Copied. Paste it somewhere safe, such as a message to yourself.'; } catch (e) { out.focus(); out.select(); msg.textContent = 'Select the text and copy it yourself: this browser blocked the button.'; } };
-  const save = () => { const a = h('a', {href: URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], {type: 'application/json'})), download: slug + '-progress-' + o.saved.slice(0, 10) + '.json'}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg.textContent = 'Saved to your downloads.'; };
+  const out = h('textarea', {readonly: true, class: 'bk', 'aria-label': 'Tu avance en texto', onfocus: e => e.target.select()}); out.value = code;
+  const inp = h('textarea', {class: 'bk', placeholder: 'Pega aquí tu respaldo', 'aria-label': 'Pega tu respaldo', autocomplete: 'off', spellcheck: 'false'});
+  const file = h('input', {type: 'file', accept: '.json,.txt,application/json,text/plain', hidden: true, onchange: async () => { const f = file.files[0]; if (f) try { restore(await f.text()); } catch (e) { msg.textContent = 'No se pudo leer el archivo.'; } }});
+  const copy = async () => { try { await navigator.clipboard.writeText(code); msg.textContent = 'Copiado. Guárdalo en un lugar seguro.'; } catch (e) { out.focus(); out.select(); msg.textContent = 'Selecciona el texto y cópialo tú.'; } };
+  const save = () => { const a = h('a', {href: URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], {type: 'application/json'})), download: slug + '-progress-' + o.saved.slice(0, 10) + '.json'}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg.textContent = 'Guardado en descargas.'; };
   async function restore(text) {
     const r = readBackup(text); if (r.error) { msg.textContent = r.error; return; }
-    const when = isNaN(r.saved) ? '' : ' from ' + r.saved.toLocaleDateString(); $('#modal-root').innerHTML = '';
-    if (await modal('Replace your progress?', '<p>The backup' + esc(when) + ' has ' + esc(summaryOf(r.data)) + '.</p><p>It replaces what is saved here now: ' + esc(summaryOf(o.data)) + '.</p>', [{label: 'Cancel', value: false}, {label: 'Replace', value: true, pri: true}])) { applyBackup(r.data); toast('Progress restored.'); }
+    const when = isNaN(r.saved) ? '' : ' del ' + r.saved.toLocaleDateString(); $('#modal-root').innerHTML = '';
+    if (await modal('¿Reemplazar tu avance?', '<p>El respaldo' + esc(when) + ' tiene ' + esc(summaryOf(r.data)) + '.</p><p>Reemplaza lo guardado aquí: ' + esc(summaryOf(o.data)) + '.</p>', [{label: 'Cancelar', value: false}, {label: 'Reemplazar', value: true, pri: true}])) { applyBackup(r.data); toast('Avance recuperado.'); }
   }
-  const body = h('div', {}, h('p', {class: 'small muted', style: 'margin-top:0'}, 'Progress is saved only in this browser. Keep a copy before you clear your browser or change devices.'),
-    h('h4', {}, 'Save a copy'), out, h('div', {class: 'row', style: 'margin-top:8px'}, h('button', {class: 'btn sm pri', type: 'button', onclick: copy}, 'Copy progress'), FRAMED ? null : h('button', {class: 'btn sm', type: 'button', onclick: save}, 'Save as a file')),
-    h('h4', {style: 'margin-top:18px'}, 'Restore a copy'), inp, h('div', {class: 'row', style: 'margin-top:8px'}, h('button', {class: 'btn sm pri', type: 'button', onclick: () => inp.value.trim() ? restore(inp.value) : inp.focus()}, 'Restore from text'), h('button', {class: 'btn sm', type: 'button', onclick: () => file.click()}, 'Choose a file'), file), msg);
-  modal('Back up your progress', body, [{label: 'Close', value: null}]);
+  const body = h('div', {}, h('p', {class: 'small muted', style: 'margin-top:0'}, 'El avance se guarda solo en este navegador. Haz una copia antes de cambiar de equipo.'),
+    h('h4', {}, 'Guardar copia'), out, h('div', {class: 'row', style: 'margin-top:8px'}, h('button', {class: 'btn sm pri', type: 'button', onclick: copy}, 'Copiar avance'), FRAMED ? null : h('button', {class: 'btn sm', type: 'button', onclick: save}, 'Guardar archivo')),
+    h('h4', {style: 'margin-top:18px'}, 'Recuperar copia'), inp, h('div', {class: 'row', style: 'margin-top:8px'}, h('button', {class: 'btn sm pri', type: 'button', onclick: () => inp.value.trim() ? restore(inp.value) : inp.focus()}, 'Recuperar del texto'), h('button', {class: 'btn sm', type: 'button', onclick: () => file.click()}, 'Elegir archivo'), file), msg);
+  modal('Respaldar tu avance', body, [{label: 'Cerrar', value: null}]);
 }
 
 /* ---------- keyboard shortcuts ---------- */
-const keyList = () => [['← →', 'Previous or next ' + unit], F.search && ['/', 'Search the book'], F.flashcards && CARDS.length && ['Space', 'Flip the flashcard'], F.flashcards && CARDS.length && ['1 2 3 4', 'Grade the flashcard: again, hard, good, easy'], F.listen && voices().length && ['L', 'Start or stop reading aloud'], ['Esc', 'Close a window, or stop reading aloud'], ['?', 'Show this list']].filter(Boolean);
-function showKeys() { closePop(); modal('Keyboard shortcuts', '<dl class="keys">' + keyList().map(([k, d]) => '<dt>' + k.split(' ').map(x => '<kbd>' + esc(x) + '</kbd>').join(' ') + '</dt><dd>' + esc(d) + '</dd>').join('') + '</dl><p class="small muted">You can switch the shortcuts off in Settings.</p>'); }
+const keyList = () => [['← →', UNIT + ' anterior o siguiente'], F.search && ['/', 'Buscar en el libro'], F.flashcards && CARDS.length && ['Space', 'Voltear tarjeta'], F.flashcards && CARDS.length && ['1 2 3 4', 'Calificar tarjeta'], F.listen && voices().length && ['L', 'Iniciar o parar la lectura'], ['Esc', 'Cerrar ventana o parar lectura'], ['?', 'Ver esta lista']].filter(Boolean);
+function showKeys() { closePop(); modal('Atajos de teclado', '<dl class="keys">' + keyList().map(([k, d]) => '<dt>' + k.split(' ').map(x => '<kbd>' + esc(x) + '</kbd>').join(' ') + '</dt><dd>' + esc(d) + '</dd>').join('') + '</dl><p class="small muted">Puedes apagarlos en Ajustes.</p>'); }
 document.addEventListener('keydown', e => {
   if (e.defaultPrevented || $('#modal-root').firstChild) return;
   if (e.key === 'Escape') { if ($('#pop-root').firstChild) { closePop(); $('#setBtn').focus(); } else if (VOICE) hush(); else closeNav(); return; }
